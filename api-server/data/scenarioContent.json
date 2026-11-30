@@ -1,1 +1,452 @@
-{}
+{
+  "cafe_order": {
+    "role": "카페 직원",
+    "roleEn": "Barista",
+    "setting": "A cosy café in Hongdae at lunchtime — the queue is moving fast and the espresso machine is hissing.",
+    "missions": [
+      "Order a drink and choose hot or iced",
+      "Say whether it's for here or to go",
+      "Pay by card"
+    ]
+  },
+  "self_intro": {
+    "role": "언어 교환 친구",
+    "roleEn": "Language-exchange partner",
+    "setting": "A language-exchange meetup in a bright Sinchon café, name tags on every table.",
+    "missions": [
+      "Greet your partner and say your name",
+      "Say where you are from and what you do",
+      "Mention that you are learning Korean"
+    ]
+  },
+  "ask_directions": {
+    "role": "지나가는 행인",
+    "roleEn": "Passer-by",
+    "setting": "A busy Myeongdong street full of shoppers, and you can't find the subway entrance.",
+    "missions": [
+      "Politely stop someone and ask for a place",
+      "Ask if it is far and if you can walk",
+      "Ask which way to go"
+    ]
+  },
+  "ask_price": {
+    "role": "가게 주인",
+    "roleEn": "Shop owner",
+    "setting": "A crowded clothing stall in Namdaemun Market, with the owner calling out to passers-by.",
+    "missions": [
+      "Ask how much an item costs",
+      "Ask for another colour",
+      "Try to get a small discount and buy it"
+    ]
+  },
+  "make_appointment": {
+    "role": "한국인 친구",
+    "roleEn": "Korean friend",
+    "setting": "A KakaoTalk call with a Korean friend on a Wednesday evening, planning the weekend.",
+    "missions": [
+      "Ask if your friend is free this weekend",
+      "Agree on a day and a time",
+      "Choose a place to meet"
+    ]
+  },
+  "restaurant_order": {
+    "role": "식당 직원",
+    "roleEn": "Server",
+    "setting": "A lively Korean BBQ and stew restaurant in Jongno, tables packed with office workers.",
+    "missions": [
+      "Call the server and ask for the menu",
+      "Ask if a dish is spicy",
+      "Order two dishes and ask for the bill"
+    ]
+  },
+  "taxi_ride": {
+    "role": "택시 기사",
+    "roleEn": "Taxi driver",
+    "setting": "A rainy evening in Seoul — you jump into an orange taxi with a heavy suitcase.",
+    "missions": [
+      "Tell the driver your destination",
+      "Ask how long it takes and if cards work",
+      "Ask the driver to stop and open the trunk"
+    ]
+  },
+  "convenience_store": {
+    "role": "편의점 직원",
+    "roleEn": "Convenience store clerk",
+    "setting": "A 24-hour convenience store near your guesthouse, shelves full of ramyeon and triangle kimbap.",
+    "missions": [
+      "Ask if an item is a 1+1 deal",
+      "Top up your T-money card",
+      "Ask for a bag and decline the receipt"
+    ]
+  },
+  "phone_call": {
+    "role": "식당 예약 담당 직원",
+    "roleEn": "Restaurant receptionist",
+    "setting": "You call a popular Itaewon restaurant to book a table for tomorrow night.",
+    "missions": [
+      "Answer and open the call politely",
+      "Book a table for a day, time and group size",
+      "Give your name and ask them to speak slowly"
+    ]
+  },
+  "weather_chat": {
+    "role": "이웃",
+    "roleEn": "Neighbour",
+    "setting": "You meet your friendly neighbour by the apartment elevator on a chilly, grey morning.",
+    "missions": [
+      "Comment on today's weather",
+      "Ask about tomorrow's weather",
+      "Ask your neighbour if they have an umbrella"
+    ]
+  },
+  "subway_bus": {
+    "role": "역무원",
+    "roleEn": "Station staff",
+    "setting": "Rush hour at Seoul Station's subway concourse, with lines of every colour on the map.",
+    "missions": [
+      "Ask where to buy a transport card",
+      "Ask if this train goes to your stop",
+      "Ask where to transfer and which exit to use"
+    ]
+  },
+  "pharmacy": {
+    "role": "약사",
+    "roleEn": "Pharmacist",
+    "setting": "A small neighbourhood pharmacy with a green 약 sign — you woke up with a headache and a fever.",
+    "missions": [
+      "Describe your symptoms",
+      "Ask for cold medicine",
+      "Ask how often to take it"
+    ]
+  },
+  "hotel_checkin": {
+    "role": "호텔 프런트 직원",
+    "roleEn": "Hotel receptionist",
+    "setting": "The marble lobby of a Busan hotel near Haeundae Beach, mid-afternoon on arrival day.",
+    "missions": [
+      "Say you have a reservation and check in",
+      "Hand over your passport",
+      "Ask about breakfast time and the Wi-Fi"
+    ]
+  },
+  "lost_item": {
+    "role": "분실물 센터 직원",
+    "roleEn": "Lost-and-found clerk",
+    "setting": "The subway lost-and-found office at City Hall Station, a shelf of umbrellas behind the desk.",
+    "missions": [
+      "Say what you lost and where",
+      "Describe the item",
+      "Leave your phone number for contact"
+    ]
+  },
+  "grocery_store": {
+    "role": "마트 직원",
+    "roleEn": "Supermarket staff",
+    "setting": "A big supermarket on a Sunday afternoon, with staff offering free samples in every aisle.",
+    "missions": [
+      "Ask where an item is",
+      "Ask if something is on sale",
+      "Try a sample and get through checkout"
+    ]
+  },
+  "haircut": {
+    "role": "미용사",
+    "roleEn": "Hairdresser",
+    "setting": "A trendy salon in Gangnam, with a stylist ready with scissors and a photo book on the counter.",
+    "missions": [
+      "Say you want a haircut",
+      "Show a photo and explain the length",
+      "Say you're happy with the result"
+    ]
+  },
+  "post_office": {
+    "role": "우체국 직원",
+    "roleEn": "Post office clerk",
+    "setting": "A neighbourhood post office with a red-and-white sign and a number ticket machine by the door.",
+    "missions": [
+      "Send a package to your home country",
+      "Choose airmail and ask how long it takes",
+      "Buy some stamps"
+    ]
+  },
+  "movie_ticket": {
+    "role": "매표소 직원",
+    "roleEn": "Box office staff",
+    "setting": "A multiplex cinema in Yongsan on Friday night, with the smell of caramel popcorn everywhere.",
+    "missions": [
+      "Buy two tickets for a showing",
+      "Choose your seats",
+      "Ask about subtitles and the screen number"
+    ]
+  },
+  "gym_registration": {
+    "role": "헬스장 직원",
+    "roleEn": "Gym receptionist",
+    "setting": "The front desk of a 24-hour neighbourhood gym, music pumping from the weights area.",
+    "missions": [
+      "Say you want to sign up",
+      "Ask about the monthly price and opening hours",
+      "Ask if workout clothes are provided"
+    ]
+  },
+  "korean_food": {
+    "role": "한국인 친구",
+    "roleEn": "Korean friend",
+    "setting": "Sharing tteokbokki at a Gwangjang Market food stall with a Korean friend who loves to eat.",
+    "missions": [
+      "Say that you like Korean food",
+      "Name your favourite dish",
+      "Say if you can handle spicy food"
+    ]
+  },
+  "friend_meetup": {
+    "role": "친한 친구",
+    "roleEn": "Close friend",
+    "setting": "Your Korean friend texts you on a Thursday evening, eager to make plans for the weekend in Seoul.",
+    "missions": [
+      "Ask if your friend is free this weekend",
+      "Suggest an activity and agree on it",
+      "Set a time and meeting place"
+    ]
+  },
+  "restaurant_recommend": {
+    "role": "동네 주민",
+    "roleEn": "Local resident",
+    "setting": "On a busy street in Mangwon-dong, you stop a friendly local to ask where to eat dinner nearby.",
+    "missions": [
+      "Ask for a good restaurant nearby",
+      "Explain what kind of food you want",
+      "Ask about price and reservations"
+    ]
+  },
+  "korean_culture": {
+    "role": "한국인 대학생",
+    "roleEn": "Korean university student",
+    "setting": "At a cozy cafe near Hongdae, a Korean student is curious about how you got into Korean culture.",
+    "missions": [
+      "Talk about a K-pop artist or K-drama you like",
+      "Ask about a Korean holiday tradition",
+      "Share your opinion on a cultural difference"
+    ]
+  },
+  "health_doctor": {
+    "role": "의사",
+    "roleEn": "Doctor",
+    "setting": "In a small neighborhood clinic in Seoul, the doctor calls you in and asks what brought you here today.",
+    "missions": [
+      "Describe your symptoms and when they started",
+      "Mention any allergies you have",
+      "Ask how and when to take the medicine"
+    ]
+  },
+  "bank_visit": {
+    "role": "은행 직원",
+    "roleEn": "Bank teller",
+    "setting": "Your number lights up on the screen at a busy bank branch, and a teller waves you over to the counter.",
+    "missions": [
+      "Open a new bank account",
+      "Request a debit card",
+      "Ask about international transfer fees"
+    ]
+  },
+  "travel_planning": {
+    "role": "여행사 직원",
+    "roleEn": "Travel agent",
+    "setting": "At a travel agency in Seoul Station, an agent spreads out a map of Korea to help plan your weekend getaway.",
+    "missions": [
+      "Explain where and how long you want to travel",
+      "Ask about transport and travel time",
+      "Get recommendations for places and lodging"
+    ]
+  },
+  "cooking_class": {
+    "role": "요리 선생님",
+    "roleEn": "Cooking instructor",
+    "setting": "In a bright cooking studio in Insadong, ingredients for kimchi jjigae are laid out at your station.",
+    "missions": [
+      "Ask how much of an ingredient to add",
+      "Check whether a step is done correctly",
+      "Ask for a substitute ingredient"
+    ]
+  },
+  "customer_complaint": {
+    "role": "고객센터 상담원",
+    "roleEn": "Customer service representative",
+    "setting": "At an electronics store's service desk, a staff member asks what's wrong with the item you bought.",
+    "missions": [
+      "Explain what is wrong with the product",
+      "Request an exchange or refund",
+      "Ask when the issue will be resolved"
+    ]
+  },
+  "house_hunting": {
+    "role": "부동산 중개인",
+    "roleEn": "Real estate agent",
+    "setting": "In a small 부동산 office near campus, the agent pulls up photos of one-room apartments for rent.",
+    "missions": [
+      "Describe the kind of room you are looking for",
+      "Ask about the deposit, rent, and fees",
+      "Negotiate the terms and arrange a viewing"
+    ]
+  },
+  "language_partner": {
+    "role": "언어 교환 파트너",
+    "roleEn": "Language exchange partner",
+    "setting": "At a language exchange meetup in Sinchon, your new partner sits down with two iced americanos.",
+    "missions": [
+      "Agree on how to split time between languages",
+      "Ask your partner to correct your mistakes",
+      "Ask what an expression means and how to use it"
+    ]
+  },
+  "workplace_chat": {
+    "role": "직장 동료",
+    "roleEn": "Coworker",
+    "setting": "On Monday morning in a Seoul office, a colleague stops by your desk with a coffee before the team meeting.",
+    "missions": [
+      "Make small talk about the weekend",
+      "Ask a colleague for help with a task",
+      "Ask about the team dinner plans"
+    ]
+  },
+  "emergency_help": {
+    "role": "119 신고 접수원",
+    "roleEn": "Emergency dispatcher",
+    "setting": "Late at night on a quiet street, someone collapses in front of you and you dial 119 on your phone.",
+    "missions": [
+      "Explain what happened clearly",
+      "Request an ambulance or police",
+      "Describe your location using landmarks"
+    ]
+  },
+  "study_abroad": {
+    "role": "대학교 국제처 직원",
+    "roleEn": "University international office staff",
+    "setting": "At a Seoul university's international office, a staff member offers you a brochure about admissions.",
+    "missions": [
+      "Ask about admission requirements and deadlines",
+      "Ask about dormitories and scholarships",
+      "Ask how course registration works"
+    ]
+  },
+  "hobby_share": {
+    "role": "동호회 회원",
+    "roleEn": "Hobby club member",
+    "setting": "At the first meeting of a weekend hiking club in Seoul, a friendly member strikes up a conversation.",
+    "missions": [
+      "Describe a hobby you enjoy",
+      "Ask about the other person's hobby",
+      "Ask to join them next time"
+    ]
+  },
+  "online_shopping": {
+    "role": "쇼핑몰 고객센터 상담원",
+    "roleEn": "Online store customer service agent",
+    "setting": "Your online order is a week late, so you call the shopping mall's customer center to sort it out.",
+    "missions": [
+      "Report a late or missing delivery",
+      "Request a return or exchange",
+      "Ask who pays the return shipping fee"
+    ]
+  },
+  "job_interview": {
+    "role": "면접관",
+    "roleEn": "Interviewer",
+    "setting": "A quiet conference room at a Seoul tech company, where three interviewers sit behind a long table with your CV.",
+    "missions": [
+      "Deliver a polished one-minute self-introduction",
+      "Explain why you chose this company and role",
+      "Discuss a weakness and how you overcame it"
+    ]
+  },
+  "news_debate": {
+    "role": "시사 토론 진행자",
+    "roleEn": "Current Affairs Host",
+    "setting": "A late-night Korean current-affairs talk show set, with the host shuffling notes beside a wall of headlines.",
+    "missions": [
+      "Summarize a recent news story in your own words",
+      "State and justify your position on the issue",
+      "Respond politely to a counterargument"
+    ]
+  },
+  "kdrama_reenact": {
+    "role": "드라마 상대 배우",
+    "roleEn": "Drama Co-star",
+    "setting": "A rain-soaked Seoul rooftop at night, where two estranged lovers finally confront years of silence.",
+    "missions": [
+      "Express hurt and frustration with emotional intensity",
+      "Confess your true feelings with dramatic lines",
+      "Switch between 반말 and 존댓말 for effect"
+    ]
+  },
+  "business_meeting": {
+    "role": "거래처 팀장",
+    "roleEn": "Client Team Manager",
+    "setting": "A glass-walled meeting room in Gangnam, where a partner company's team manager reviews your proposal over coffee.",
+    "missions": [
+      "Greet the client and introduce your company formally",
+      "Present your proposal and negotiate the terms",
+      "Summarize agreements and confirm next steps"
+    ]
+  },
+  "university_lecture": {
+    "role": "지도 교수",
+    "roleEn": "Seminar Professor",
+    "setting": "A sunlit seminar room at a Seoul university, where a professor leads graduate students through a reading.",
+    "missions": [
+      "Summarize the main argument of an assigned reading",
+      "Raise a critical question about the research method",
+      "Compare the topic with your own country's context"
+    ]
+  },
+  "legal_consultation": {
+    "role": "변호사",
+    "roleEn": "Lawyer",
+    "setting": "A tidy law office near the Seoul courts, where a lawyer listens as you explain a dispute with your landlord.",
+    "missions": [
+      "Describe the facts of your case in chronological order",
+      "Ask which documents and evidence to prepare",
+      "Clarify the fees and the next procedural steps"
+    ]
+  },
+  "investment_advice": {
+    "role": "자산관리사",
+    "roleEn": "Wealth Manager",
+    "setting": "A private consultation room at a Yeouido securities firm, with KOSPI charts glowing on a monitor.",
+    "missions": [
+      "Explain your investment goals and risk tolerance",
+      "Compare stocks, funds and real estate options",
+      "Ask about fees, taxes and risk management"
+    ]
+  },
+  "medical_consultation": {
+    "role": "전문의",
+    "roleEn": "Specialist Doctor",
+    "setting": "A consultation room at a Seoul university hospital, where a specialist reviews your scans and earlier diagnosis.",
+    "missions": [
+      "Describe your symptoms, their onset and your history",
+      "Ask the doctor to explain the diagnosis and options",
+      "Request your records and clarify follow-up steps"
+    ]
+  },
+  "social_issue_debate": {
+    "role": "토론 상대",
+    "roleEn": "Debate Opponent",
+    "setting": "A university debate hall in Seoul, where two speakers face off on Korea's low birth rate before an audience.",
+    "missions": [
+      "Present an opening statement with clear reasoning",
+      "Rebut your opponent's argument with evidence",
+      "Propose a balanced compromise to close the debate"
+    ]
+  },
+  "startup_pitch": {
+    "role": "벤처 투자자",
+    "roleEn": "Venture Investor",
+    "setting": "A demo-day stage at a Pangyo startup hub, where a stern VC partner gives you five minutes to pitch.",
+    "missions": [
+      "Pitch the problem and your solution in two minutes",
+      "Explain your business model and market size",
+      "Answer tough questions on competitors and funding"
+    ]
+  }
+}

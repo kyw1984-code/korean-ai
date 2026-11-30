@@ -1,1 +1,1712 @@
-{}
+{
+  "cafe_order": {
+    "role": "카페 직원",
+    "roleEn": "Barista",
+    "setting": "A cosy café in Hongdae at lunchtime — the queue is moving fast and the espresso machine is hissing.",
+    "missions": [
+      "Order a drink and choose hot or iced",
+      "Say whether it's for here or to go",
+      "Pay by card"
+    ],
+    "phrases": [
+      {
+        "ko": "아이스 아메리카노 한 잔 주세요.",
+        "romanization": "aiseu amerikano han jan juseyo",
+        "en": "One iced Americano, please."
+      },
+      {
+        "ko": "따뜻한 걸로 주세요.",
+        "romanization": "ttatteutan geollo juseyo",
+        "en": "A hot one, please."
+      },
+      {
+        "ko": "여기서 먹을 거예요.",
+        "romanization": "yeogiseo meogeul kkeoyeyo",
+        "en": "I'll have it here."
+      },
+      {
+        "ko": "포장해 주세요.",
+        "romanization": "pojanghae juseyo",
+        "en": "To go, please."
+      },
+      {
+        "ko": "카드로 계산할게요.",
+        "romanization": "kadeuro gyesanhalkkeyo",
+        "en": "I'll pay by card."
+      }
+    ],
+    "tip": "Many cafés hand you a 진동벨 buzzer after ordering (often at a kiosk). When it vibrates, pick up your drink at the counter and return the tray after."
+  },
+  "self_intro": {
+    "role": "언어 교환 친구",
+    "roleEn": "Language-exchange partner",
+    "setting": "A language-exchange meetup in a bright Sinchon café, name tags on every table.",
+    "missions": [
+      "Greet your partner and say your name",
+      "Say where you are from and what you do",
+      "Mention that you are learning Korean"
+    ],
+    "phrases": [
+      {
+        "ko": "안녕하세요, 저는 안나예요.",
+        "romanization": "annyeonghaseyo, jeoneun annayeyo",
+        "en": "Hello, I'm Anna."
+      },
+      {
+        "ko": "독일에서 왔어요.",
+        "romanization": "dogireseo wasseoyo",
+        "en": "I'm from Germany."
+      },
+      {
+        "ko": "학생이에요.",
+        "romanization": "haksaengieyo",
+        "en": "I'm a student."
+      },
+      {
+        "ko": "한국어를 배우고 있어요.",
+        "romanization": "hangugeoreul baeugo isseoyo",
+        "en": "I'm learning Korean."
+      },
+      {
+        "ko": "만나서 반가워요.",
+        "romanization": "mannaseo bangawoyo",
+        "en": "Nice to meet you."
+      }
+    ],
+    "tip": "Koreans may ask your age early on. It isn't rude: age helps decide how formally to speak. Never add 씨 to your own name."
+  },
+  "ask_directions": {
+    "role": "지나가는 행인",
+    "roleEn": "Passer-by",
+    "setting": "A busy Myeongdong street full of shoppers, and you can't find the subway entrance.",
+    "missions": [
+      "Politely stop someone and ask for a place",
+      "Ask if it is far and if you can walk",
+      "Ask which way to go"
+    ],
+    "phrases": [
+      {
+        "ko": "실례합니다.",
+        "romanization": "sillyehamnida",
+        "en": "Excuse me."
+      },
+      {
+        "ko": "지하철역이 어디에 있어요?",
+        "romanization": "jihacheollyeogi eodie isseoyo",
+        "en": "Where is the subway station?"
+      },
+      {
+        "ko": "여기서 멀어요?",
+        "romanization": "yeogiseo meoreoyo",
+        "en": "Is it far from here?"
+      },
+      {
+        "ko": "걸어서 갈 수 있어요?",
+        "romanization": "georeoseo gal su isseoyo",
+        "en": "Can I walk there?"
+      },
+      {
+        "ko": "어느 쪽으로 가야 돼요?",
+        "romanization": "eoneu jjogeuro gaya dwaeyo",
+        "en": "Which way should I go?"
+      }
+    ],
+    "tip": "Google Maps gives limited walking directions in Korea. Use Naver Map or KakaoMap instead, and note the numbered subway exits (출구)."
+  },
+  "ask_price": {
+    "role": "가게 주인",
+    "roleEn": "Shop owner",
+    "setting": "A crowded clothing stall in Namdaemun Market, with the owner calling out to passers-by.",
+    "missions": [
+      "Ask how much an item costs",
+      "Ask for another colour",
+      "Try to get a small discount and buy it"
+    ],
+    "phrases": [
+      {
+        "ko": "이거 얼마예요?",
+        "romanization": "igeo eolmayeyo",
+        "en": "How much is this?"
+      },
+      {
+        "ko": "다른 색 있어요?",
+        "romanization": "dareun saek isseoyo",
+        "en": "Do you have another colour?"
+      },
+      {
+        "ko": "너무 비싸요.",
+        "romanization": "neomu bissayo",
+        "en": "It's too expensive."
+      },
+      {
+        "ko": "좀 깎아 주세요.",
+        "romanization": "jom kkakka juseyo",
+        "en": "Please give me a discount."
+      },
+      {
+        "ko": "이걸로 할게요.",
+        "romanization": "igeollo halkkeyo",
+        "en": "I'll take this one."
+      }
+    ],
+    "tip": "Friendly haggling is fine at traditional markets, especially when paying cash, but not in department stores or chain shops with fixed prices."
+  },
+  "make_appointment": {
+    "role": "한국인 친구",
+    "roleEn": "Korean friend",
+    "setting": "A KakaoTalk call with a Korean friend on a Wednesday evening, planning the weekend.",
+    "missions": [
+      "Ask if your friend is free this weekend",
+      "Agree on a day and a time",
+      "Choose a place to meet"
+    ],
+    "phrases": [
+      {
+        "ko": "이번 주말에 시간 있어요?",
+        "romanization": "ibeon jumare sigan isseoyo",
+        "en": "Are you free this weekend?"
+      },
+      {
+        "ko": "토요일 어때요?",
+        "romanization": "toyoil eottaeyo",
+        "en": "How about Saturday?"
+      },
+      {
+        "ko": "몇 시에 만날까요?",
+        "romanization": "myeot sie mannalkkayo",
+        "en": "What time shall we meet?"
+      },
+      {
+        "ko": "강남역에서 만나요.",
+        "romanization": "gangnamnyeogeseo mannayo",
+        "en": "Let's meet at Gangnam Station."
+      },
+      {
+        "ko": "좋아요, 그때 봐요.",
+        "romanization": "joayo, geuttae bwayo",
+        "en": "Great, see you then."
+      }
+    ],
+    "tip": "Big stations have many exits, so Koreans meet at a specific exit, e.g. 강남역 11번 출구 (Gangnam Station, Exit 11). Always confirm the exit number."
+  },
+  "restaurant_order": {
+    "role": "식당 직원",
+    "roleEn": "Server",
+    "setting": "A lively Korean BBQ and stew restaurant in Jongno, tables packed with office workers.",
+    "missions": [
+      "Call the server and ask for the menu",
+      "Ask if a dish is spicy",
+      "Order two dishes and ask for the bill"
+    ],
+    "phrases": [
+      {
+        "ko": "여기요!",
+        "romanization": "yeogiyo",
+        "en": "Excuse me! (calling staff)"
+      },
+      {
+        "ko": "메뉴판 좀 주세요.",
+        "romanization": "menyupan jom juseyo",
+        "en": "Could I have the menu, please?"
+      },
+      {
+        "ko": "이거 매워요?",
+        "romanization": "igeo maewoyo",
+        "en": "Is this spicy?"
+      },
+      {
+        "ko": "김치찌개 두 개 주세요.",
+        "romanization": "gimchijjigae du gae juseyo",
+        "en": "Two kimchi stews, please."
+      },
+      {
+        "ko": "계산해 주세요.",
+        "romanization": "gyesanhae juseyo",
+        "en": "The bill, please."
+      }
+    ],
+    "tip": "Press the call bell on the table or say 여기요. Water is often self-service, side dishes (반찬) are refilled free, there's no tipping, and you pay at the counter."
+  },
+  "taxi_ride": {
+    "role": "택시 기사",
+    "roleEn": "Taxi driver",
+    "setting": "A rainy evening in Seoul — you jump into an orange taxi with a heavy suitcase.",
+    "missions": [
+      "Tell the driver your destination",
+      "Ask how long it takes and if cards work",
+      "Ask the driver to stop and open the trunk"
+    ],
+    "phrases": [
+      {
+        "ko": "서울역으로 가 주세요.",
+        "romanization": "seoullyeogeuro ga juseyo",
+        "en": "To Seoul Station, please."
+      },
+      {
+        "ko": "얼마나 걸려요?",
+        "romanization": "eolmana geollyeoyo",
+        "en": "How long does it take?"
+      },
+      {
+        "ko": "카드 돼요?",
+        "romanization": "kadeu dwaeyo",
+        "en": "Can I pay by card?"
+      },
+      {
+        "ko": "여기서 세워 주세요.",
+        "romanization": "yeogiseo sewo juseyo",
+        "en": "Please stop here."
+      },
+      {
+        "ko": "트렁크 좀 열어 주세요.",
+        "romanization": "teureongkeu jom yeoreo juseyo",
+        "en": "Could you open the trunk, please?"
+      }
+    ],
+    "tip": "Most taxis take cards and T-money, and you can hail one with the Kakao T app. Expect a late-night surcharge in Seoul from about 10 p.m. to 4 a.m."
+  },
+  "convenience_store": {
+    "role": "편의점 직원",
+    "roleEn": "Convenience store clerk",
+    "setting": "A 24-hour convenience store near your guesthouse, shelves full of ramyeon and triangle kimbap.",
+    "missions": [
+      "Ask if an item is a 1+1 deal",
+      "Top up your T-money card",
+      "Ask for a bag and decline the receipt"
+    ],
+    "phrases": [
+      {
+        "ko": "이거 원 플러스 원이에요?",
+        "romanization": "igeo won peulleoseu wonieyo",
+        "en": "Is this buy-one-get-one-free?"
+      },
+      {
+        "ko": "교통카드 충전해 주세요.",
+        "romanization": "gyotongkadeu chungjeonhae juseyo",
+        "en": "Please top up my transport card."
+      },
+      {
+        "ko": "봉투 하나 주세요.",
+        "romanization": "bongtu hana juseyo",
+        "en": "One bag, please."
+      },
+      {
+        "ko": "전자레인지 어디 있어요?",
+        "romanization": "jeonjareinji eodi isseoyo",
+        "en": "Where is the microwave?"
+      },
+      {
+        "ko": "영수증은 괜찮아요.",
+        "romanization": "yeongsujeungeun gwaenchanayo",
+        "en": "I don't need the receipt."
+      }
+    ],
+    "tip": "Look for 1+1 and 2+1 stickers for free extras. T-money top-ups at the counter are usually cash only, and the microwave for your food is self-service."
+  },
+  "phone_call": {
+    "role": "식당 예약 담당 직원",
+    "roleEn": "Restaurant receptionist",
+    "setting": "You call a popular Itaewon restaurant to book a table for tomorrow night.",
+    "missions": [
+      "Answer and open the call politely",
+      "Book a table for a day, time and group size",
+      "Give your name and ask them to speak slowly"
+    ],
+    "phrases": [
+      {
+        "ko": "여보세요?",
+        "romanization": "yeoboseyo",
+        "en": "Hello? (on the phone)"
+      },
+      {
+        "ko": "예약하고 싶어요.",
+        "romanization": "yeyakago sipeoyo",
+        "en": "I'd like to make a reservation."
+      },
+      {
+        "ko": "내일 저녁 일곱 시에 두 명이요.",
+        "romanization": "naeil jeonyeok ilgop sie du myeongiyo",
+        "en": "Two people, tomorrow at 7 p.m."
+      },
+      {
+        "ko": "제 이름은 마리아예요.",
+        "romanization": "je ireumeun mariayeyo",
+        "en": "My name is Maria."
+      },
+      {
+        "ko": "천천히 말해 주세요.",
+        "romanization": "cheoncheonhi malhae juseyo",
+        "en": "Please speak slowly."
+      }
+    ],
+    "tip": "여보세요 is used only on the phone, not face to face. Many restaurants also take bookings through Naver or apps like CatchTable if calling feels hard."
+  },
+  "weather_chat": {
+    "role": "이웃",
+    "roleEn": "Neighbour",
+    "setting": "You meet your friendly neighbour by the apartment elevator on a chilly, grey morning.",
+    "missions": [
+      "Comment on today's weather",
+      "Ask about tomorrow's weather",
+      "Ask your neighbour if they have an umbrella"
+    ],
+    "phrases": [
+      {
+        "ko": "오늘 날씨가 좋네요.",
+        "romanization": "oneul nalssiga jonneyo",
+        "en": "The weather is nice today."
+      },
+      {
+        "ko": "너무 추워요.",
+        "romanization": "neomu chuwoyo",
+        "en": "It's really cold."
+      },
+      {
+        "ko": "비가 와요.",
+        "romanization": "biga wayo",
+        "en": "It's raining."
+      },
+      {
+        "ko": "내일도 추워요?",
+        "romanization": "naeildo chuwoyo",
+        "en": "Will it be cold tomorrow too?"
+      },
+      {
+        "ko": "우산 있어요?",
+        "romanization": "usan isseoyo",
+        "en": "Do you have an umbrella?"
+      }
+    ],
+    "tip": "Koreans check the fine-dust (미세먼지) forecast as well as the weather, and wear masks on bad-air days. The rainy season (장마) is usually late June to July."
+  },
+  "subway_bus": {
+    "role": "역무원",
+    "roleEn": "Station staff",
+    "setting": "Rush hour at Seoul Station's subway concourse, with lines of every colour on the map.",
+    "missions": [
+      "Ask where to buy a transport card",
+      "Ask if this train goes to your stop",
+      "Ask where to transfer and which exit to use"
+    ],
+    "phrases": [
+      {
+        "ko": "교통카드 어디서 사요?",
+        "romanization": "gyotongkadeu eodiseo sayo",
+        "en": "Where can I buy a transport card?"
+      },
+      {
+        "ko": "이 지하철 강남역에 가요?",
+        "romanization": "i jihacheol gangnamnyeoge gayo",
+        "en": "Does this train go to Gangnam Station?"
+      },
+      {
+        "ko": "어디에서 갈아타요?",
+        "romanization": "eodieseo garatayo",
+        "en": "Where do I transfer?"
+      },
+      {
+        "ko": "몇 번 출구로 나가요?",
+        "romanization": "myeot beon chulguro nagayo",
+        "en": "Which exit number do I take?"
+      },
+      {
+        "ko": "다음 역은 어디예요?",
+        "romanization": "daeum nyeogeun eodiyeyo",
+        "en": "What's the next station?"
+      }
+    ],
+    "tip": "Tap your T-money card when getting off the bus too, or you lose the free transfer discount. Leave the pink seats for pregnant passengers."
+  },
+  "pharmacy": {
+    "role": "약사",
+    "roleEn": "Pharmacist",
+    "setting": "A small neighbourhood pharmacy with a green 약 sign — you woke up with a headache and a fever.",
+    "missions": [
+      "Describe your symptoms",
+      "Ask for cold medicine",
+      "Ask how often to take it"
+    ],
+    "phrases": [
+      {
+        "ko": "머리가 아파요.",
+        "romanization": "meoriga apayo",
+        "en": "I have a headache."
+      },
+      {
+        "ko": "열이 있어요.",
+        "romanization": "yeori isseoyo",
+        "en": "I have a fever."
+      },
+      {
+        "ko": "감기에 걸렸어요.",
+        "romanization": "gamgie geollyeosseoyo",
+        "en": "I've caught a cold."
+      },
+      {
+        "ko": "감기약 주세요.",
+        "romanization": "gamgiyak juseyo",
+        "en": "Cold medicine, please."
+      },
+      {
+        "ko": "하루에 몇 번 먹어요?",
+        "romanization": "harue myeot beon meogeoyo",
+        "en": "How many times a day do I take it?"
+      }
+    ],
+    "tip": "Pharmacies have a 약 sign and often close early; convenience stores sell basic painkillers and cold medicine 24/7. Antibiotics need a prescription."
+  },
+  "hotel_checkin": {
+    "role": "호텔 프런트 직원",
+    "roleEn": "Hotel receptionist",
+    "setting": "The marble lobby of a Busan hotel near Haeundae Beach, mid-afternoon on arrival day.",
+    "missions": [
+      "Say you have a reservation and check in",
+      "Hand over your passport",
+      "Ask about breakfast time and the Wi-Fi"
+    ],
+    "phrases": [
+      {
+        "ko": "체크인하려고요.",
+        "romanization": "chekeuinharyeogoyo",
+        "en": "I'd like to check in."
+      },
+      {
+        "ko": "예약했어요.",
+        "romanization": "yeyakaesseoyo",
+        "en": "I have a reservation."
+      },
+      {
+        "ko": "여권 여기 있어요.",
+        "romanization": "yeogwon yeogi isseoyo",
+        "en": "Here is my passport."
+      },
+      {
+        "ko": "조식은 몇 시예요?",
+        "romanization": "josigeun myeot siyeyo",
+        "en": "What time is breakfast?"
+      },
+      {
+        "ko": "와이파이 비밀번호가 뭐예요?",
+        "romanization": "waipai bimilbeonhoga mwoyeyo",
+        "en": "What's the Wi-Fi password?"
+      }
+    ],
+    "tip": "Check-in is usually from 3 p.m. In most rooms, put your key card into the slot by the door to switch on the power."
+  },
+  "lost_item": {
+    "role": "분실물 센터 직원",
+    "roleEn": "Lost-and-found clerk",
+    "setting": "The subway lost-and-found office at City Hall Station, a shelf of umbrellas behind the desk.",
+    "missions": [
+      "Say what you lost and where",
+      "Describe the item",
+      "Leave your phone number for contact"
+    ],
+    "phrases": [
+      {
+        "ko": "지갑을 잃어버렸어요.",
+        "romanization": "jigabeul ireobeoryeosseoyo",
+        "en": "I lost my wallet."
+      },
+      {
+        "ko": "지하철에 두고 내렸어요.",
+        "romanization": "jihacheore dugo naeryeosseoyo",
+        "en": "I left it on the subway."
+      },
+      {
+        "ko": "검은색 가방이에요.",
+        "romanization": "geomeunsaek gabangieyo",
+        "en": "It's a black bag."
+      },
+      {
+        "ko": "도와주세요.",
+        "romanization": "dowajuseyo",
+        "en": "Please help me."
+      },
+      {
+        "ko": "제 전화번호 알려 드릴게요.",
+        "romanization": "je jeonhwabeonho allyeo deurilkkeyo",
+        "en": "I'll give you my phone number."
+      }
+    ],
+    "tip": "Check lost112.go.kr, the national police lost-and-found site. For the subway, note the time, line and car number to help staff find it."
+  },
+  "grocery_store": {
+    "role": "마트 직원",
+    "roleEn": "Supermarket staff",
+    "setting": "A big supermarket on a Sunday afternoon, with staff offering free samples in every aisle.",
+    "missions": [
+      "Ask where an item is",
+      "Ask if something is on sale",
+      "Try a sample and get through checkout"
+    ],
+    "phrases": [
+      {
+        "ko": "우유 어디에 있어요?",
+        "romanization": "uyu eodie isseoyo",
+        "en": "Where is the milk?"
+      },
+      {
+        "ko": "이거 할인해요?",
+        "romanization": "igeo harinhaeyo",
+        "en": "Is this on sale?"
+      },
+      {
+        "ko": "시식해도 돼요?",
+        "romanization": "sisikaedo dwaeyo",
+        "en": "Can I try a sample?"
+      },
+      {
+        "ko": "카트 어디에 있어요?",
+        "romanization": "kateu eodie isseoyo",
+        "en": "Where are the carts?"
+      },
+      {
+        "ko": "포인트 카드 없어요.",
+        "romanization": "pointeu kadeu eopseoyo",
+        "en": "I don't have a points card."
+      }
+    ],
+    "tip": "Large marts don't give free plastic bags: bring your own or pack into the free boxes near checkout. Carts often need a 100-won coin."
+  },
+  "haircut": {
+    "role": "미용사",
+    "roleEn": "Hairdresser",
+    "setting": "A trendy salon in Gangnam, with a stylist ready with scissors and a photo book on the counter.",
+    "missions": [
+      "Say you want a haircut",
+      "Show a photo and explain the length",
+      "Say you're happy with the result"
+    ],
+    "phrases": [
+      {
+        "ko": "커트하려고요.",
+        "romanization": "keoteuharyeogoyo",
+        "en": "I'd like a haircut."
+      },
+      {
+        "ko": "이 사진처럼 해 주세요.",
+        "romanization": "i sajincheoreom hae juseyo",
+        "en": "Please make it like this photo."
+      },
+      {
+        "ko": "조금만 잘라 주세요.",
+        "romanization": "jogeumman jalla juseyo",
+        "en": "Just a little off, please."
+      },
+      {
+        "ko": "앞머리도 잘라 주세요.",
+        "romanization": "ammeorido jalla juseyo",
+        "en": "Please cut my fringe too."
+      },
+      {
+        "ko": "마음에 들어요.",
+        "romanization": "maeume deureoyo",
+        "en": "I like it."
+      }
+    ],
+    "tip": "Many salons take bookings through Naver, sometimes with discounts. A reference photo is normal and very helpful. No tipping is expected."
+  },
+  "post_office": {
+    "role": "우체국 직원",
+    "roleEn": "Post office clerk",
+    "setting": "A neighbourhood post office with a red-and-white sign and a number ticket machine by the door.",
+    "missions": [
+      "Send a package to your home country",
+      "Choose airmail and ask how long it takes",
+      "Buy some stamps"
+    ],
+    "phrases": [
+      {
+        "ko": "이 소포를 독일로 보내고 싶어요.",
+        "romanization": "i soporeul dogillo bonaego sipeoyo",
+        "en": "I'd like to send this parcel to Germany."
+      },
+      {
+        "ko": "항공편으로 보내 주세요.",
+        "romanization": "hanggongpyeoneuro bonae juseyo",
+        "en": "Please send it by airmail."
+      },
+      {
+        "ko": "얼마나 걸려요?",
+        "romanization": "eolmana geollyeoyo",
+        "en": "How long does it take?"
+      },
+      {
+        "ko": "박스 있어요?",
+        "romanization": "bakseu isseoyo",
+        "en": "Do you have boxes?"
+      },
+      {
+        "ko": "우표 다섯 장 주세요.",
+        "romanization": "upyo daseot jang juseyo",
+        "en": "Five stamps, please."
+      }
+    ],
+    "tip": "Take a number ticket and wait. Korea Post sells boxes and tape at the counter, and EMS is the fast option abroad. You'll fill out a customs form."
+  },
+  "movie_ticket": {
+    "role": "매표소 직원",
+    "roleEn": "Box office staff",
+    "setting": "A multiplex cinema in Yongsan on Friday night, with the smell of caramel popcorn everywhere.",
+    "missions": [
+      "Buy two tickets for a showing",
+      "Choose your seats",
+      "Ask about subtitles and the screen number"
+    ],
+    "phrases": [
+      {
+        "ko": "일곱 시 영화 두 장 주세요.",
+        "romanization": "ilgop si yeonghwa du jang juseyo",
+        "en": "Two tickets for the 7 o'clock film, please."
+      },
+      {
+        "ko": "가운데 자리로 주세요.",
+        "romanization": "gaunde jariro juseyo",
+        "en": "Seats in the middle, please."
+      },
+      {
+        "ko": "자막 있어요?",
+        "romanization": "jamak isseoyo",
+        "en": "Are there subtitles?"
+      },
+      {
+        "ko": "몇 관이에요?",
+        "romanization": "myeot gwanieyo",
+        "en": "Which screen is it?"
+      },
+      {
+        "ko": "팝콘 큰 거 하나 주세요.",
+        "romanization": "papkon keun geo hana juseyo",
+        "en": "One large popcorn, please."
+      }
+    ],
+    "tip": "Seats are assigned, so check your seat number. Foreign films have Korean subtitles; Korean films with English subtitles show only at select screenings."
+  },
+  "gym_registration": {
+    "role": "헬스장 직원",
+    "roleEn": "Gym receptionist",
+    "setting": "The front desk of a 24-hour neighbourhood gym, music pumping from the weights area.",
+    "missions": [
+      "Say you want to sign up",
+      "Ask about the monthly price and opening hours",
+      "Ask if workout clothes are provided"
+    ],
+    "phrases": [
+      {
+        "ko": "등록하고 싶어요.",
+        "romanization": "deungnokago sipeoyo",
+        "en": "I'd like to sign up."
+      },
+      {
+        "ko": "한 달에 얼마예요?",
+        "romanization": "han dare eolmayeyo",
+        "en": "How much is it per month?"
+      },
+      {
+        "ko": "몇 시까지 해요?",
+        "romanization": "myeot sikkaji haeyo",
+        "en": "Until what time are you open?"
+      },
+      {
+        "ko": "운동복도 있어요?",
+        "romanization": "undongbokdo isseoyo",
+        "en": "Do you have workout clothes too?"
+      },
+      {
+        "ko": "구경해도 돼요?",
+        "romanization": "gugyeonghaedo dwaeyo",
+        "en": "Can I have a look around?"
+      }
+    ],
+    "tip": "Many gyms rent workout clothes and towels for a small monthly fee. Longer memberships are much cheaper per month, and you'll need clean indoor shoes."
+  },
+  "korean_food": {
+    "role": "한국인 친구",
+    "roleEn": "Korean friend",
+    "setting": "Sharing tteokbokki at a Gwangjang Market food stall with a Korean friend who loves to eat.",
+    "missions": [
+      "Say that you like Korean food",
+      "Name your favourite dish",
+      "Say if you can handle spicy food"
+    ],
+    "phrases": [
+      {
+        "ko": "한국 음식 좋아해요.",
+        "romanization": "hanguk eumsik joahaeyo",
+        "en": "I like Korean food."
+      },
+      {
+        "ko": "제일 좋아하는 음식은 비빔밥이에요.",
+        "romanization": "jeil joahaneun eumsigeun bibimbabieyo",
+        "en": "My favourite food is bibimbap."
+      },
+      {
+        "ko": "매운 음식 잘 먹어요.",
+        "romanization": "maeun eumsik jal meogeoyo",
+        "en": "I can eat spicy food well."
+      },
+      {
+        "ko": "이건 무슨 맛이에요?",
+        "romanization": "igeon museun masieyo",
+        "en": "What does this taste like?"
+      },
+      {
+        "ko": "정말 맛있어요!",
+        "romanization": "jeongmal masisseoyo",
+        "en": "It's really delicious!"
+      }
+    ],
+    "tip": "Wait for the eldest at the table to start eating first, and never stand your chopsticks upright in rice; it recalls ancestral rites."
+  },
+  "friend_meetup": {
+    "role": "친한 친구",
+    "roleEn": "Close friend",
+    "setting": "Your Korean friend texts you on a Thursday evening, eager to make plans for the weekend in Seoul.",
+    "missions": [
+      "Ask if your friend is free this weekend",
+      "Suggest an activity and agree on it",
+      "Set a time and meeting place"
+    ],
+    "phrases": [
+      {
+        "ko": "이번 주말에 시간 있어?",
+        "romanization": "ibeon jumare sigan isseo?",
+        "en": "Are you free this weekend? (casual)"
+      },
+      {
+        "ko": "영화 보는 거 어때?",
+        "romanization": "yeonghwa boneun geo eottae?",
+        "en": "How about watching a movie? (casual)"
+      },
+      {
+        "ko": "우리 어디서 만날까?",
+        "romanization": "uri eodiseo mannalkka?",
+        "en": "Where should we meet? (casual)"
+      },
+      {
+        "ko": "그럼 토요일 두 시에 강남역에서 보자.",
+        "romanization": "geureom toyoil du sie gangnamyeogeseo boja.",
+        "en": "Then let's meet at Gangnam Station at 2 on Saturday. (casual)"
+      },
+      {
+        "ko": "미안, 조금 늦을 것 같아.",
+        "romanization": "mian, jogeum neujeul geot gata.",
+        "en": "Sorry, I think I'll be a little late. (casual)"
+      }
+    ],
+    "tip": "Friends usually meet at a numbered subway exit, e.g. '강남역 11번 출구'. Paying is often split or taken in turns: '이번엔 내가 살게' (this one's on me)."
+  },
+  "restaurant_recommend": {
+    "role": "동네 주민",
+    "roleEn": "Local resident",
+    "setting": "On a busy street in Mangwon-dong, you stop a friendly local to ask where to eat dinner nearby.",
+    "missions": [
+      "Ask for a good restaurant nearby",
+      "Explain what kind of food you want",
+      "Ask about price and reservations"
+    ],
+    "phrases": [
+      {
+        "ko": "이 근처에 맛집 있어요?",
+        "romanization": "i geuncheoe matjip isseoyo?",
+        "en": "Is there a good place to eat around here?"
+      },
+      {
+        "ko": "너무 맵지 않은 음식을 먹고 싶은데요.",
+        "romanization": "neomu maepji aneun eumsigeul meokgo sipeundeyo.",
+        "en": "I'd like something that isn't too spicy."
+      },
+      {
+        "ko": "거기 가격은 어느 정도예요?",
+        "romanization": "geogi gagyeogeun eoneu jeongdoyeyo?",
+        "en": "Roughly how expensive is it there?"
+      },
+      {
+        "ko": "예약해야 돼요?",
+        "romanization": "yeyakaeya dwaeyo?",
+        "en": "Do I need a reservation?"
+      },
+      {
+        "ko": "혼자 가도 괜찮을까요?",
+        "romanization": "honja gado gwaenchaneulkkayo?",
+        "en": "Would it be okay to go alone?"
+      }
+    ],
+    "tip": "Many BBQ and stew restaurants require at least two portions (2인분 이상), so solo diners should ask first. Water and side dishes (반찬) are free and refillable."
+  },
+  "korean_culture": {
+    "role": "한국인 대학생",
+    "roleEn": "Korean university student",
+    "setting": "At a cozy cafe near Hongdae, a Korean student is curious about how you got into Korean culture.",
+    "missions": [
+      "Talk about a K-pop artist or K-drama you like",
+      "Ask about a Korean holiday tradition",
+      "Share your opinion on a cultural difference"
+    ],
+    "phrases": [
+      {
+        "ko": "요즘 어떤 드라마가 인기가 많아요?",
+        "romanization": "yojeum eotteon deuramaga ingiga manayo?",
+        "en": "Which dramas are popular these days?"
+      },
+      {
+        "ko": "저는 케이팝 중에서 아이돌 노래를 제일 좋아해요.",
+        "romanization": "jeoneun keipap jungeseo aidol noraereul jeil joahaeyo.",
+        "en": "Of all K-pop, I like idol songs the most."
+      },
+      {
+        "ko": "설날에는 보통 뭘 해요?",
+        "romanization": "seollareneun botong mwol haeyo?",
+        "en": "What do people usually do on Lunar New Year?"
+      },
+      {
+        "ko": "한복을 입어 본 적이 있어요.",
+        "romanization": "hanbogeul ibeo bon jeogi isseoyo.",
+        "en": "I've worn a hanbok before."
+      },
+      {
+        "ko": "그건 한국에서만 볼 수 있는 문화인 것 같아요.",
+        "romanization": "geugeon hangugeseoman bol su inneun munhwain geot gatayo.",
+        "en": "I think that's something you only see in Korea."
+      }
+    ],
+    "tip": "On Seollal, younger relatives do 세배 (a deep New Year's bow) to elders and receive 세뱃돈 (gift money). Wearing hanbok gets you into Seoul palaces free."
+  },
+  "health_doctor": {
+    "role": "의사",
+    "roleEn": "Doctor",
+    "setting": "In a small neighborhood clinic in Seoul, the doctor calls you in and asks what brought you here today.",
+    "missions": [
+      "Describe your symptoms and when they started",
+      "Mention any allergies you have",
+      "Ask how and when to take the medicine"
+    ],
+    "phrases": [
+      {
+        "ko": "어제부터 열이 나고 목이 아파요.",
+        "romanization": "eojebuteo yeori nago mogi apayo.",
+        "en": "I've had a fever and a sore throat since yesterday."
+      },
+      {
+        "ko": "기침이 계속 나는데요.",
+        "romanization": "gichimi gyesok naneundeyo.",
+        "en": "I keep coughing."
+      },
+      {
+        "ko": "저는 페니실린 알레르기가 있어요.",
+        "romanization": "jeoneun penisillin allereugiga isseoyo.",
+        "en": "I'm allergic to penicillin."
+      },
+      {
+        "ko": "혹시 주사를 맞아야 하나요?",
+        "romanization": "hoksi jusareul majaya hanayo?",
+        "en": "Do I need to get a shot, by any chance?"
+      },
+      {
+        "ko": "약은 하루에 몇 번 먹어야 돼요?",
+        "romanization": "yageun harue myeot beon meogeoya dwaeyo?",
+        "en": "How many times a day should I take the medicine?"
+      }
+    ],
+    "tip": "Clinics (의원) give you a prescription to fill at a pharmacy (약국) next door. Bring your 외국인등록증 so National Health Insurance rates apply."
+  },
+  "bank_visit": {
+    "role": "은행 직원",
+    "roleEn": "Bank teller",
+    "setting": "Your number lights up on the screen at a busy bank branch, and a teller waves you over to the counter.",
+    "missions": [
+      "Open a new bank account",
+      "Request a debit card",
+      "Ask about international transfer fees"
+    ],
+    "phrases": [
+      {
+        "ko": "통장을 만들고 싶은데요.",
+        "romanization": "tongjangeul mandeulgo sipeundeyo.",
+        "en": "I'd like to open a bank account."
+      },
+      {
+        "ko": "신분증 여기 있어요.",
+        "romanization": "sinbunjeung yeogi isseoyo.",
+        "en": "Here is my ID."
+      },
+      {
+        "ko": "체크카드도 같이 발급해 주세요.",
+        "romanization": "chekeukadeudo gachi balgeupae juseyo.",
+        "en": "Please issue a debit card as well."
+      },
+      {
+        "ko": "해외로 송금하려면 수수료가 얼마예요?",
+        "romanization": "haeoero songgeumharyeomyeon susuryoga eolmayeyo?",
+        "en": "How much is the fee to send money abroad?"
+      },
+      {
+        "ko": "번호표를 뽑고 기다리면 되나요?",
+        "romanization": "beonhopyoreul ppopgo gidarimyeon doenayo?",
+        "en": "Should I take a number and wait?"
+      }
+    ],
+    "tip": "Foreigners usually need a passport plus 외국인등록증, sometimes proof of work or study. New accounts often start with low daily transfer limits (한도제한계좌)."
+  },
+  "travel_planning": {
+    "role": "여행사 직원",
+    "roleEn": "Travel agent",
+    "setting": "At a travel agency in Seoul Station, an agent spreads out a map of Korea to help plan your weekend getaway.",
+    "missions": [
+      "Explain where and how long you want to travel",
+      "Ask about transport and travel time",
+      "Get recommendations for places and lodging"
+    ],
+    "phrases": [
+      {
+        "ko": "2박 3일로 부산에 가려고 하는데요.",
+        "romanization": "ibak samillo busane garyeogo haneundeyo.",
+        "en": "I'm planning a 3-day, 2-night trip to Busan."
+      },
+      {
+        "ko": "KTX로 가면 얼마나 걸려요?",
+        "romanization": "keitiekseuro gamyeon eolmana geollyeoyo?",
+        "en": "How long does it take by KTX?"
+      },
+      {
+        "ko": "꼭 가 봐야 하는 곳을 추천해 주세요.",
+        "romanization": "kkok ga bwaya haneun goseul chucheonhae juseyo.",
+        "en": "Please recommend places I really must visit."
+      },
+      {
+        "ko": "숙소는 바다 근처면 좋겠어요.",
+        "romanization": "suksoneun bada geuncheomyeon jokesseoyo.",
+        "en": "I'd like my accommodation to be near the sea."
+      },
+      {
+        "ko": "첫날은 해운대에 가는 게 어때요?",
+        "romanization": "cheonnareun haeundaee ganeun ge eottaeyo?",
+        "en": "How about going to Haeundae on the first day?"
+      }
+    ],
+    "tip": "KTX seats sell out fast around Seollal and Chuseok, so book early on the Korail app. Foreign visitors can buy a Korail Pass for unlimited rides."
+  },
+  "cooking_class": {
+    "role": "요리 선생님",
+    "roleEn": "Cooking instructor",
+    "setting": "In a bright cooking studio in Insadong, ingredients for kimchi jjigae are laid out at your station.",
+    "missions": [
+      "Ask how much of an ingredient to add",
+      "Check whether a step is done correctly",
+      "Ask for a substitute ingredient"
+    ],
+    "phrases": [
+      {
+        "ko": "고춧가루는 얼마나 넣어야 돼요?",
+        "romanization": "gochutgaruneun eolmana neoeoya dwaeyo?",
+        "en": "How much red pepper powder should I add?"
+      },
+      {
+        "ko": "양파는 어떻게 썰어요?",
+        "romanization": "yangpaneun eotteoke sseoreoyo?",
+        "en": "How should I cut the onion?"
+      },
+      {
+        "ko": "이제 불을 줄여도 돼요?",
+        "romanization": "ije bureul juryeodo dwaeyo?",
+        "en": "Can I turn down the heat now?"
+      },
+      {
+        "ko": "간을 좀 봐 주시겠어요?",
+        "romanization": "ganeul jom bwa jusigesseoyo?",
+        "en": "Could you taste it to check the seasoning?"
+      },
+      {
+        "ko": "이 재료 대신에 뭘 써도 돼요?",
+        "romanization": "i jaeryo daesine mwol sseodo dwaeyo?",
+        "en": "What can I use instead of this ingredient?"
+      }
+    ],
+    "tip": "Korean home recipes often measure with a rice spoon (밥숟가락) and say '적당히' (to taste). Well-fermented, sour kimchi makes the best kimchi jjigae."
+  },
+  "customer_complaint": {
+    "role": "고객센터 상담원",
+    "roleEn": "Customer service representative",
+    "setting": "At an electronics store's service desk, a staff member asks what's wrong with the item you bought.",
+    "missions": [
+      "Explain what is wrong with the product",
+      "Request an exchange or refund",
+      "Ask when the issue will be resolved"
+    ],
+    "phrases": [
+      {
+        "ko": "어제 산 제품이 작동을 안 하는데요.",
+        "romanization": "eoje san jepumi jakdongeul an haneundeyo.",
+        "en": "The product I bought yesterday doesn't work."
+      },
+      {
+        "ko": "벌써 두 번째 같은 문제가 생겼어요.",
+        "romanization": "beolsseo du beonjjae gateun munjega saenggyeosseoyo.",
+        "en": "This is already the second time the same problem has happened."
+      },
+      {
+        "ko": "영수증은 여기 있어요.",
+        "romanization": "yeongsujeungeun yeogi isseoyo.",
+        "en": "Here is the receipt."
+      },
+      {
+        "ko": "교환이나 환불이 가능할까요?",
+        "romanization": "gyohwanina hwanburi ganeunghalkkayo?",
+        "en": "Would an exchange or refund be possible?"
+      },
+      {
+        "ko": "언제까지 처리해 주실 수 있어요?",
+        "romanization": "eonjekkaji cheorihae jusil su isseoyo?",
+        "en": "By when can you take care of it?"
+      }
+    ],
+    "tip": "Stay polite but firm and keep your receipt. If a store refuses a fair claim, the national consumer hotline 1372 (소비자상담센터) can help mediate."
+  },
+  "house_hunting": {
+    "role": "부동산 중개인",
+    "roleEn": "Real estate agent",
+    "setting": "In a small 부동산 office near campus, the agent pulls up photos of one-room apartments for rent.",
+    "missions": [
+      "Describe the kind of room you are looking for",
+      "Ask about the deposit, rent, and fees",
+      "Negotiate the terms and arrange a viewing"
+    ],
+    "phrases": [
+      {
+        "ko": "학교 근처에 원룸 있어요?",
+        "romanization": "hakgyo geuncheoe wollum isseoyo?",
+        "en": "Do you have any studio apartments near the school?"
+      },
+      {
+        "ko": "보증금하고 월세가 얼마예요?",
+        "romanization": "bojeunggeumhago wolsega eolmayeyo?",
+        "en": "How much are the deposit and the monthly rent?"
+      },
+      {
+        "ko": "관리비는 따로 내야 돼요?",
+        "romanization": "gwallibineun ttaro naeya dwaeyo?",
+        "en": "Do I have to pay maintenance fees separately?"
+      },
+      {
+        "ko": "보증금을 좀 낮춰 주실 수 있을까요?",
+        "romanization": "bojeunggeumeul jom natchwo jusil su isseulkkayo?",
+        "en": "Could you lower the deposit a little?"
+      },
+      {
+        "ko": "집을 직접 보고 싶은데요.",
+        "romanization": "jibeul jikjeop bogo sipeundeyo.",
+        "en": "I'd like to see the place in person."
+      }
+    ],
+    "tip": "월세 means monthly rent plus a deposit (often 5-10 million won); 전세 is one large lump-sum deposit with no rent. Check the 등기부등본 for the owner's debts."
+  },
+  "language_partner": {
+    "role": "언어 교환 파트너",
+    "roleEn": "Language exchange partner",
+    "setting": "At a language exchange meetup in Sinchon, your new partner sits down with two iced americanos.",
+    "missions": [
+      "Agree on how to split time between languages",
+      "Ask your partner to correct your mistakes",
+      "Ask what an expression means and how to use it"
+    ],
+    "phrases": [
+      {
+        "ko": "한국어로 30분, 영어로 30분 이야기할까요?",
+        "romanization": "hangugeoro samsip bun, yeongeoro samsip bun iyagihalkkayo?",
+        "en": "Shall we talk 30 minutes in Korean and 30 minutes in English?"
+      },
+      {
+        "ko": "제가 틀리면 고쳐 주세요.",
+        "romanization": "jega teullimyeon gocheo juseyo.",
+        "en": "Please correct me if I make a mistake."
+      },
+      {
+        "ko": "그 표현은 무슨 뜻이에요?",
+        "romanization": "geu pyohyeoneun museun tteusieyo?",
+        "en": "What does that expression mean?"
+      },
+      {
+        "ko": "이럴 때는 뭐라고 말해요?",
+        "romanization": "ireol ttaeneun mworago malhaeyo?",
+        "en": "What do you say in a situation like this?"
+      },
+      {
+        "ko": "우리 말 편하게 할까요?",
+        "romanization": "uri mal pyeonhage halkkayo?",
+        "en": "Shall we speak casually with each other?"
+      }
+    ],
+    "tip": "Don't switch to 반말 on your own. Koreans often ask your age first, and either person can suggest '말 편하게 할까요?' before dropping polite speech."
+  },
+  "workplace_chat": {
+    "role": "직장 동료",
+    "roleEn": "Coworker",
+    "setting": "On Monday morning in a Seoul office, a colleague stops by your desk with a coffee before the team meeting.",
+    "missions": [
+      "Make small talk about the weekend",
+      "Ask a colleague for help with a task",
+      "Ask about the team dinner plans"
+    ],
+    "phrases": [
+      {
+        "ko": "주말 잘 보내셨어요?",
+        "romanization": "jumal jal bonaesyeosseoyo?",
+        "en": "Did you have a good weekend?"
+      },
+      {
+        "ko": "점심 같이 드실래요?",
+        "romanization": "jeomsim gachi deusillaeyo?",
+        "en": "Would you like to have lunch together?"
+      },
+      {
+        "ko": "이 보고서 좀 확인해 주실 수 있을까요?",
+        "romanization": "i bogoseo jom hwaginhae jusil su isseulkkayo?",
+        "en": "Could you take a look at this report for me?"
+      },
+      {
+        "ko": "오늘 회식 몇 시에 시작해요?",
+        "romanization": "oneul hoesik myeot sie sijakaeyo?",
+        "en": "What time does today's team dinner start?"
+      },
+      {
+        "ko": "먼저 들어가 보겠습니다.",
+        "romanization": "meonjeo deureoga bogetseumnida.",
+        "en": "I'll be heading out first. (polite goodbye at work)"
+      }
+    ],
+    "tip": "Say '먼저 들어가 보겠습니다' when leaving before colleagues. At 회식, pour and receive drinks from seniors with two hands; declining alcohol is now widely accepted."
+  },
+  "emergency_help": {
+    "role": "119 신고 접수원",
+    "roleEn": "Emergency dispatcher",
+    "setting": "Late at night on a quiet street, someone collapses in front of you and you dial 119 on your phone.",
+    "missions": [
+      "Explain what happened clearly",
+      "Request an ambulance or police",
+      "Describe your location using landmarks"
+    ],
+    "phrases": [
+      {
+        "ko": "도와주세요! 사람이 쓰러졌어요.",
+        "romanization": "dowajuseyo! sarami sseureojyeosseoyo.",
+        "en": "Help! Someone has collapsed."
+      },
+      {
+        "ko": "구급차 좀 빨리 보내 주세요.",
+        "romanization": "gugeupcha jom ppalli bonae juseyo.",
+        "en": "Please send an ambulance quickly."
+      },
+      {
+        "ko": "여기 주소가 어딘지 잘 모르겠어요.",
+        "romanization": "yeogi jusoga eodinji jal moreugesseoyo.",
+        "en": "I'm not sure what the address is here."
+      },
+      {
+        "ko": "근처에 보이는 건물은 편의점이에요.",
+        "romanization": "geuncheoe boineun geonmureun pyeonuijeomieyo.",
+        "en": "The building I can see nearby is a convenience store."
+      },
+      {
+        "ko": "누가 제 가방을 훔쳐 갔어요.",
+        "romanization": "nuga je gabangeul humchyeo gasseoyo.",
+        "en": "Someone stole my bag."
+      }
+    ],
+    "tip": "Dial 112 for police and 119 for fire or ambulance; both can connect an interpreter. Calls are free from any phone, and 1330 is the 24-hour tourist helpline."
+  },
+  "study_abroad": {
+    "role": "대학교 국제처 직원",
+    "roleEn": "University international office staff",
+    "setting": "At a Seoul university's international office, a staff member offers you a brochure about admissions.",
+    "missions": [
+      "Ask about admission requirements and deadlines",
+      "Ask about dormitories and scholarships",
+      "Ask how course registration works"
+    ],
+    "phrases": [
+      {
+        "ko": "한국어 능력 시험 점수가 꼭 필요해요?",
+        "romanization": "hangugeo neungnyeok siheom jeomsuga kkok piryohaeyo?",
+        "en": "Do I really need a TOPIK score?"
+      },
+      {
+        "ko": "지원 마감이 언제까지예요?",
+        "romanization": "jiwon magami eonjekkajiyeyo?",
+        "en": "When is the application deadline?"
+      },
+      {
+        "ko": "외국인 학생을 위한 장학금이 있나요?",
+        "romanization": "oegugin haksaengeul wihan janghakgeumi innayo?",
+        "en": "Are there scholarships for international students?"
+      },
+      {
+        "ko": "기숙사를 신청하고 싶은데요.",
+        "romanization": "gisuksareul sincheonghago sipeundeyo.",
+        "en": "I'd like to apply for the dormitory."
+      },
+      {
+        "ko": "수강 신청은 어떻게 해요?",
+        "romanization": "sugang sincheongeun eotteoke haeyo?",
+        "en": "How does course registration work?"
+      }
+    ],
+    "tip": "Degree programs often require TOPIK level 3-4. On a D-2 visa, register for your 외국인등록증 within 90 days. Course registration (수강신청) is first-come, first-served."
+  },
+  "hobby_share": {
+    "role": "동호회 회원",
+    "roleEn": "Hobby club member",
+    "setting": "At the first meeting of a weekend hiking club in Seoul, a friendly member strikes up a conversation.",
+    "missions": [
+      "Describe a hobby you enjoy",
+      "Ask about the other person's hobby",
+      "Ask to join them next time"
+    ],
+    "phrases": [
+      {
+        "ko": "시간 있을 때 주로 뭐 해요?",
+        "romanization": "sigan isseul ttae juro mwo haeyo?",
+        "en": "What do you usually do in your free time?"
+      },
+      {
+        "ko": "저는 요즘 등산에 빠져 있어요.",
+        "romanization": "jeoneun yojeum deungsane ppajyeo isseoyo.",
+        "en": "I'm really into hiking these days."
+      },
+      {
+        "ko": "그거 배운 지 얼마나 됐어요?",
+        "romanization": "geugeo baeun ji eolmana dwaesseoyo?",
+        "en": "How long have you been learning that?"
+      },
+      {
+        "ko": "처음 시작하려면 뭐가 필요해요?",
+        "romanization": "cheoeum sijakaryeomyeon mwoga piryohaeyo?",
+        "en": "What do I need to get started?"
+      },
+      {
+        "ko": "다음에 저도 같이 가도 돼요?",
+        "romanization": "daeume jeodo gachi gado dwaeyo?",
+        "en": "Can I come along next time?"
+      }
+    ],
+    "tip": "Joining a 동호회 (hobby club) is a common way to make friends in Korea. On group hikes, people share snacks like fruit or gimbap, so bring some to pass around."
+  },
+  "online_shopping": {
+    "role": "쇼핑몰 고객센터 상담원",
+    "roleEn": "Online store customer service agent",
+    "setting": "Your online order is a week late, so you call the shopping mall's customer center to sort it out.",
+    "missions": [
+      "Report a late or missing delivery",
+      "Request a return or exchange",
+      "Ask who pays the return shipping fee"
+    ],
+    "phrases": [
+      {
+        "ko": "주문한 지 일주일이 됐는데 아직 안 왔어요.",
+        "romanization": "jumunhan ji iljuiri dwaenneunde ajik an wasseoyo.",
+        "en": "It's been a week since I ordered, but it still hasn't arrived."
+      },
+      {
+        "ko": "송장 번호 좀 알려 주시겠어요?",
+        "romanization": "songjang beonho jom allyeo jusigesseoyo?",
+        "en": "Could you tell me the tracking number?"
+      },
+      {
+        "ko": "사이즈가 안 맞아서 반품하고 싶어요.",
+        "romanization": "saijeuga an majaseo banpumhago sipeoyo.",
+        "en": "The size doesn't fit, so I'd like to return it."
+      },
+      {
+        "ko": "다른 색상으로 교환할 수 있을까요?",
+        "romanization": "dareun saeksangeuro gyohwanhal su isseulkkayo?",
+        "en": "Could I exchange it for a different color?"
+      },
+      {
+        "ko": "반품 택배비는 누가 내요?",
+        "romanization": "banpum taekbaebineun nuga naeyo?",
+        "en": "Who pays the return shipping fee?"
+      }
+    ],
+    "tip": "Request returns in the app and the courier picks up from your door. You can cancel within 7 days of delivery; for a change of mind, you pay return shipping."
+  },
+  "job_interview": {
+    "role": "면접관",
+    "roleEn": "Interviewer",
+    "setting": "A quiet conference room at a Seoul tech company, where three interviewers sit behind a long table with your CV.",
+    "missions": [
+      "Deliver a polished one-minute self-introduction",
+      "Explain why you chose this company and role",
+      "Discuss a weakness and how you overcame it"
+    ],
+    "phrases": [
+      {
+        "ko": "안녕하십니까, 이번 해외영업 직무에 지원한 지원자입니다.",
+        "romanization": "annyeonghasimnikka, ibeon haeoeyeongeop jingmue jiwonhan jiwonjaimnida",
+        "en": "Good afternoon, I am an applicant for the overseas sales position."
+      },
+      {
+        "ko": "귀사의 글로벌 시장 진출 전략에 깊이 공감하여 지원하게 되었습니다.",
+        "romanization": "gwisaui geullobeol sijang jinchul jeollyage gipi gonggamhayeo jiwonhage doeeotseumnida",
+        "en": "I applied because I strongly identify with your company's global expansion strategy."
+      },
+      {
+        "ko": "저의 강점은 다양한 문화권의 사람들과 원활하게 소통하는 능력이라고 생각합니다.",
+        "romanization": "jeoui gangjeomeun dayanghan munhwagwonui saramdeulgwa wonhwalhage sotonghaneun neungnyeogirago saenggakhamnida",
+        "en": "I believe my strength is communicating smoothly with people from diverse cultures."
+      },
+      {
+        "ko": "부족한 점이 있었지만 그 경험을 통해 많은 것을 배울 수 있었습니다.",
+        "romanization": "bujokan jeomi isseotjiman geu gyeongheomeul tonghae maneun geoseul baeul su isseotseumnida",
+        "en": "I had shortcomings, but I learned a great deal from that experience."
+      },
+      {
+        "ko": "입사하게 된다면 팀에 꼭 필요한 인재로 성장하겠습니다.",
+        "romanization": "ipsahage doendamyeon time kkok piryohan injaero seongjanghagetseumnida",
+        "en": "If I join the company, I will grow into someone the team truly needs."
+      }
+    ],
+    "tip": "Prepare a 1-minute self-introduction (1분 자기소개), address interviewers as 면접관님, and answer in -습니다 endings rather than casual -요."
+  },
+  "news_debate": {
+    "role": "시사 토론 진행자",
+    "roleEn": "Current Affairs Host",
+    "setting": "A late-night Korean current-affairs talk show set, with the host shuffling notes beside a wall of headlines.",
+    "missions": [
+      "Summarize a recent news story in your own words",
+      "State and justify your position on the issue",
+      "Respond politely to a counterargument"
+    ],
+    "phrases": [
+      {
+        "ko": "최근 보도에 따르면 이 문제가 사회적으로 큰 논란이 되고 있습니다.",
+        "romanization": "choegeun bodoe ttareumyeon i munjega sahoejeogeuro keun nollani doego itseumnida",
+        "en": "According to recent reports, this issue has become highly controversial."
+      },
+      {
+        "ko": "경제적인 측면에서 보면 긍정적인 효과도 무시할 수 없다고 생각합니다.",
+        "romanization": "gyeongjejeogin cheungmyeoneseo bomyeon geungjeongjeogin hyogwado musihal su eopdago saenggakhamnida",
+        "en": "From an economic standpoint, I think the positive effects can't be ignored either."
+      },
+      {
+        "ko": "말씀하신 부분에 일리가 있지만, 저는 조금 다르게 봅니다.",
+        "romanization": "malsseumhasin bubune illiga itjiman, jeoneun jogeum dareuge bomnida",
+        "en": "You make a fair point, but I see it a little differently."
+      },
+      {
+        "ko": "그럼에도 불구하고 장기적인 대책이 필요하다는 점은 분명합니다.",
+        "romanization": "geureomedo bulguhago jangijeogin daechaegi piryohadaneun jeomeun bunmyeonghamnida",
+        "en": "Nevertheless, it is clear that long-term measures are needed."
+      },
+      {
+        "ko": "이 사안을 바라보는 세대 간 시각 차이도 고려해야 하지 않을까요?",
+        "romanization": "i saaneul baraboneun sedae gan sigak chaido goryeohaeya haji aneulkkayo?",
+        "en": "Shouldn't we also consider the generational gap in how people view this issue?"
+      }
+    ],
+    "tip": "Koreans soften disagreement: acknowledge first with '일리가 있습니다' or '그 부분은 이해합니다' before presenting your counterpoint."
+  },
+  "kdrama_reenact": {
+    "role": "드라마 상대 배우",
+    "roleEn": "Drama Co-star",
+    "setting": "A rain-soaked Seoul rooftop at night, where two estranged lovers finally confront years of silence.",
+    "missions": [
+      "Express hurt and frustration with emotional intensity",
+      "Confess your true feelings with dramatic lines",
+      "Switch between 반말 and 존댓말 for effect"
+    ],
+    "phrases": [
+      {
+        "ko": "어떻게 나한테 이럴 수가 있어?",
+        "romanization": "eotteoke nahante ireol suga isseo?",
+        "en": "How could you do this to me?"
+      },
+      {
+        "ko": "그동안 내가 얼마나 기다렸는지 알기나 해?",
+        "romanization": "geudongan naega eolmana gidaryeonneunji algina hae?",
+        "en": "Do you even know how long I've been waiting?"
+      },
+      {
+        "ko": "다 지난 일이야. 이제 와서 무슨 소용이 있어.",
+        "romanization": "da jinan iriya. ije waseo museun soyongi isseo",
+        "en": "It's all in the past. What's the point now?"
+      },
+      {
+        "ko": "미안하다는 말로 끝날 일이 아니잖아.",
+        "romanization": "mianhadaneun mallo kkeunnal iri anijana",
+        "en": "This isn't something a simple apology can fix."
+      },
+      {
+        "ko": "나 너 없이는 안 될 것 같아.",
+        "romanization": "na neo eopsineun an doel geot gata",
+        "en": "I don't think I can make it without you."
+      }
+    ],
+    "tip": "Dropping from 존댓말 to 반말 mid-scene signals intimacy or anger in dramas; in real life, ask '말 놓아도 될까요?' before dropping honorifics."
+  },
+  "business_meeting": {
+    "role": "거래처 팀장",
+    "roleEn": "Client Team Manager",
+    "setting": "A glass-walled meeting room in Gangnam, where a partner company's team manager reviews your proposal over coffee.",
+    "missions": [
+      "Greet the client and introduce your company formally",
+      "Present your proposal and negotiate the terms",
+      "Summarize agreements and confirm next steps"
+    ],
+    "phrases": [
+      {
+        "ko": "바쁘신 와중에 시간 내 주셔서 감사합니다.",
+        "romanization": "bappeusin wajunge sigan nae jusyeoseo gamsahamnida",
+        "en": "Thank you for making time for us despite your busy schedule."
+      },
+      {
+        "ko": "이번 제안서의 핵심 내용을 간략하게 말씀드리겠습니다.",
+        "romanization": "ibeon jeanseoui haeksim naeyongeul gallyakage malsseumdeurigetseumnida",
+        "en": "Let me briefly go over the key points of this proposal."
+      },
+      {
+        "ko": "단가 측면에서 조금 더 유연하게 검토해 주실 수 있을까요?",
+        "romanization": "danga cheungmyeoneseo jogeum deo yuyeonhage geomtohae jusil su isseulkkayo?",
+        "en": "Could you be a little more flexible regarding the unit price?"
+      },
+      {
+        "ko": "내부적으로 논의한 후에 다시 연락드리겠습니다.",
+        "romanization": "naebujeogeuro nonuihan hue dasi yeollakdeurigetseumnida",
+        "en": "We'll discuss it internally and get back to you."
+      },
+      {
+        "ko": "오늘 협의된 사항은 회의록으로 정리해서 보내 드리겠습니다.",
+        "romanization": "oneul hyeobuidoen sahangeun hoeuirogeuro jeongnihaeseo bonae deurigetseumnida",
+        "en": "I'll send you meeting minutes summarizing what we agreed today."
+      }
+    ],
+    "tip": "Offer and receive 명함 with both hands, read it briefly before putting it away, and address people by title (e.g. 김 팀장님), not given name."
+  },
+  "university_lecture": {
+    "role": "지도 교수",
+    "roleEn": "Seminar Professor",
+    "setting": "A sunlit seminar room at a Seoul university, where a professor leads graduate students through a reading.",
+    "missions": [
+      "Summarize the main argument of an assigned reading",
+      "Raise a critical question about the research method",
+      "Compare the topic with your own country's context"
+    ],
+    "phrases": [
+      {
+        "ko": "이 논문의 핵심 주장은 크게 두 가지로 정리할 수 있습니다.",
+        "romanization": "i nonmunui haeksim jujangeun keuge du gajiro jeongnihal su itseumnida",
+        "en": "The paper's central argument can be summarized in two main points."
+      },
+      {
+        "ko": "연구 방법론에 다소 한계가 있다고 봅니다.",
+        "romanization": "yeongu bangbeomnone daso hangyega itdago bomnida",
+        "en": "I think the research methodology has some limitations."
+      },
+      {
+        "ko": "선행 연구에 비해 표본의 규모가 작은 편입니다.",
+        "romanization": "seonhaeng yeongue bihae pyobonui gyumoga jageun pyeonimnida",
+        "en": "Compared to previous studies, the sample size is rather small."
+      },
+      {
+        "ko": "유럽의 사례와 비교해 보면 흥미로운 차이점이 드러납니다.",
+        "romanization": "yureobui saryewa bigyohae bomyeon heungmiroun chaijeomi deureonamnida",
+        "en": "Comparing it with European cases reveals some interesting differences."
+      },
+      {
+        "ko": "교수님, 이 부분에 대해 추가로 질문드려도 될까요?",
+        "romanization": "gyosunim, i bubune daehae chugaro jilmundeuryeodo doelkkayo?",
+        "en": "Professor, may I ask a follow-up question about this part?"
+      }
+    ],
+    "tip": "Address professors as 교수님, never by name alone; in seminars, briefly credit a classmate's point before critiquing it to keep things harmonious."
+  },
+  "legal_consultation": {
+    "role": "변호사",
+    "roleEn": "Lawyer",
+    "setting": "A tidy law office near the Seoul courts, where a lawyer listens as you explain a dispute with your landlord.",
+    "missions": [
+      "Describe the facts of your case in chronological order",
+      "Ask which documents and evidence to prepare",
+      "Clarify the fees and the next procedural steps"
+    ],
+    "phrases": [
+      {
+        "ko": "사건 경위를 시간 순서대로 말씀드리겠습니다.",
+        "romanization": "sageon gyeongwireul sigan sunseodaero malsseumdeurigetseumnida",
+        "en": "Let me explain how the matter unfolded, in chronological order."
+      },
+      {
+        "ko": "계약서상으로는 보증금 반환 기한이 명시되어 있습니다.",
+        "romanization": "gyeyakseosangeuroneun bojeunggeum banhwan gihani myeongsidoeeo itseumnida",
+        "en": "The contract clearly states a deadline for returning the deposit."
+      },
+      {
+        "ko": "이 경우 내용증명을 먼저 보내는 것이 바람직한지 궁금합니다.",
+        "romanization": "i gyeongu naeyongjeungmyeongeul meonjeo bonaeneun geosi baramjikanji gunggeumhamnida",
+        "en": "I'd like to know whether it's advisable to send a certified letter first in this case."
+      },
+      {
+        "ko": "어떤 증빙 자료를 준비해야 하는지 알려 주시겠습니까?",
+        "romanization": "eotteon jeungbing jaryoreul junbihaeya haneunji allyeo jusigetseumnikka?",
+        "en": "Could you tell me what supporting documents I should prepare?"
+      },
+      {
+        "ko": "상담 비용과 수임료는 어떻게 산정되는지요?",
+        "romanization": "sangdam biyonggwa suimnyoneun eotteoke sanjeongdoeneunjiyo?",
+        "en": "How are the consultation fee and retainer fee calculated?"
+      }
+    ],
+    "tip": "Bring contracts, messages and receipts sorted by date; a concise written timeline (사건 경위서) makes the first consultation far more efficient."
+  },
+  "investment_advice": {
+    "role": "자산관리사",
+    "roleEn": "Wealth Manager",
+    "setting": "A private consultation room at a Yeouido securities firm, with KOSPI charts glowing on a monitor.",
+    "missions": [
+      "Explain your investment goals and risk tolerance",
+      "Compare stocks, funds and real estate options",
+      "Ask about fees, taxes and risk management"
+    ],
+    "phrases": [
+      {
+        "ko": "저는 안정성을 중시하는 편이라 공격적인 투자는 부담스럽습니다.",
+        "romanization": "jeoneun anjeongseongeul jungsihaneun pyeonira gonggyeokjeogin tujaneun budamseureopseumnida",
+        "en": "I tend to prioritize stability, so aggressive investments make me uneasy."
+      },
+      {
+        "ko": "국내 주식에 비해 해외 펀드의 수익률은 어떤가요?",
+        "romanization": "gungnae jusige bihae haeoe peondeuui suingnyureun eotteongayo?",
+        "en": "How do overseas funds' returns compare with domestic stocks?"
+      },
+      {
+        "ko": "부동산 시장이 침체되어 있다는 점을 감안하면 신중해야 할 것 같습니다.",
+        "romanization": "budongsan sijangi chimchedoeeo itdaneun jeomeul gamanhamyeon sinjunghaeya hal geot gatseumnida",
+        "en": "Given the sluggish property market, I think I should be cautious."
+      },
+      {
+        "ko": "분산 투자를 통해 위험을 줄이는 방안도 고려하고 있습니다.",
+        "romanization": "bunsan tujareul tonghae wiheomeul jurineun banando goryeohago itseumnida",
+        "en": "I'm also considering diversifying to reduce risk."
+      },
+      {
+        "ko": "운용 수수료와 세금 문제도 함께 설명해 주시겠어요?",
+        "romanization": "unyong susuryowa segeum munjedo hamkke seolmyeonghae jusigesseoyo?",
+        "en": "Could you also explain the management fees and tax implications?"
+      }
+    ],
+    "tip": "Korean advisers assess your 투자 성향 (risk profile) with a questionnaire; answer honestly and ask for the 상품 설명서 in writing before deciding."
+  },
+  "medical_consultation": {
+    "role": "전문의",
+    "roleEn": "Specialist Doctor",
+    "setting": "A consultation room at a Seoul university hospital, where a specialist reviews your scans and earlier diagnosis.",
+    "missions": [
+      "Describe your symptoms, their onset and your history",
+      "Ask the doctor to explain the diagnosis and options",
+      "Request your records and clarify follow-up steps"
+    ],
+    "phrases": [
+      {
+        "ko": "두 달 전부터 증상이 점점 심해지고 있습니다.",
+        "romanization": "du dal jeonbuteo jeungsangi jeomjeom simhaejigo itseumnida",
+        "en": "My symptoms have been getting gradually worse for two months."
+      },
+      {
+        "ko": "다른 병원에서 받은 진단에 대해 소견을 여쭤보고 싶습니다.",
+        "romanization": "dareun byeongwoneseo badeun jindane daehae sogyeoneul yeojjwobogo sipseumnida",
+        "en": "I'd like to ask your opinion on the diagnosis I received at another hospital."
+      },
+      {
+        "ko": "수술 외에 다른 치료 방법은 없는지 궁금합니다.",
+        "romanization": "susul oee dareun chiryo bangbeobeun eomneunji gunggeumhamnida",
+        "en": "I'm wondering whether there are treatment options other than surgery."
+      },
+      {
+        "ko": "이 약을 복용할 때 주의해야 할 부작용이 있습니까?",
+        "romanization": "i yageul bogyonghal ttae juuihaeya hal bujagyongi itseumnikka?",
+        "en": "Are there any side effects I should watch for when taking this medication?"
+      },
+      {
+        "ko": "진료 기록과 영상 자료를 복사해 갈 수 있을까요?",
+        "romanization": "jillyo girokgwa yeongsang jaryoreul boksahae gal su isseulkkayo?",
+        "en": "Could I get copies of my medical records and imaging?"
+      }
+    ],
+    "tip": "Korean hospital consultations are often short; write your questions down beforehand and request 진료 기록 사본 and imaging on CD in advance."
+  },
+  "social_issue_debate": {
+    "role": "토론 상대",
+    "roleEn": "Debate Opponent",
+    "setting": "A university debate hall in Seoul, where two speakers face off on Korea's low birth rate before an audience.",
+    "missions": [
+      "Present an opening statement with clear reasoning",
+      "Rebut your opponent's argument with evidence",
+      "Propose a balanced compromise to close the debate"
+    ],
+    "phrases": [
+      {
+        "ko": "저출산 문제는 단순히 개인의 선택이 아니라 구조적인 문제라고 생각합니다.",
+        "romanization": "jeochulsan munjeneun dansunhi gaeinui seontaegi anira gujojeogin munjerago saenggakhamnida",
+        "en": "I believe low fertility is a structural problem, not simply a personal choice."
+      },
+      {
+        "ko": "통계에 따르면 주거비 부담이 결혼을 미루는 주된 원인으로 꼽힙니다.",
+        "romanization": "tonggyee ttareumyeon jugeobi budami gyeolhoneul miruneun judoen wonineuro kkopimnida",
+        "en": "According to statistics, housing costs are cited as a main reason for delaying marriage."
+      },
+      {
+        "ko": "상대측 주장은 현실적인 측면을 간과하고 있다고 봅니다.",
+        "romanization": "sangdaecheuk jujangeun hyeonsiljeogin cheungmyeoneul gangwahago itdago bomnida",
+        "en": "I think the other side's argument overlooks practical realities."
+      },
+      {
+        "ko": "물론 정부 지원만으로 해결될 문제는 아닙니다.",
+        "romanization": "mullon jeongbu jiwonmaneuro haegyeoldoel munjeneun animnida",
+        "en": "Of course, this isn't a problem government support alone can solve."
+      },
+      {
+        "ko": "결국 사회적 합의를 바탕으로 한 장기적인 접근이 필요합니다.",
+        "romanization": "gyeolguk sahoejeok habuireul batangeuro han jangijeogin jeopgeuni piryohamnida",
+        "en": "Ultimately, we need a long-term approach built on social consensus."
+      }
+    ],
+    "tip": "Hedge with '~라고 봅니다' or '~지 않을까 싶습니다' rather than blunt claims; attacking an opponent personally comes across as rude in Korea."
+  },
+  "startup_pitch": {
+    "role": "벤처 투자자",
+    "roleEn": "Venture Investor",
+    "setting": "A demo-day stage at a Pangyo startup hub, where a stern VC partner gives you five minutes to pitch.",
+    "missions": [
+      "Pitch the problem and your solution in two minutes",
+      "Explain your business model and market size",
+      "Answer tough questions on competitors and funding"
+    ],
+    "phrases": [
+      {
+        "ko": "저희는 바쁜 직장인들이 겪는 이 문제를 기술로 해결하고자 합니다.",
+        "romanization": "jeohuineun bappeun jikjangindeuri gyeongneun i munjereul gisullo haegyeolhagoja hamnida",
+        "en": "We aim to solve this problem busy office workers face through technology."
+      },
+      {
+        "ko": "기존 서비스에 비해 비용을 30% 이상 절감할 수 있습니다.",
+        "romanization": "gijon seobiseue bihae biyongeul samsip peosenteu isang jeolgamhal su itseumnida",
+        "en": "Compared to existing services, we can cut costs by more than 30%."
+      },
+      {
+        "ko": "국내 시장 규모는 약 2조 원으로 추산됩니다.",
+        "romanization": "gungnae sijang gyumoneun yak ijo woneuro chusandoemnida",
+        "en": "The domestic market is estimated at about 2 trillion won."
+      },
+      {
+        "ko": "경쟁사와 달리 저희는 독자적인 데이터를 확보하고 있다는 점이 차별점입니다.",
+        "romanization": "gyeongjaengsawa dalli jeohuineun dokjajeogin deiteoreul hwakbohago itdaneun jeomi chabyeoljjeomimnida",
+        "en": "What sets us apart from competitors is that we own proprietary data."
+      },
+      {
+        "ko": "이번 투자금은 주로 인력 채용과 마케팅에 활용할 계획입니다.",
+        "romanization": "ibeon tujageumeun juro illyeok chaeyonggwa maketinge hwaryonghal gyehoegimnida",
+        "en": "We plan to use this funding mainly for hiring and marketing."
+      }
+    ],
+    "tip": "Korean investors value humility: say 저희 (not 우리) for your company, and back bold claims with concrete numbers and a clear growth plan."
+  }
+}
