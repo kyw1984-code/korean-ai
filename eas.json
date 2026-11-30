@@ -20,6 +20,9 @@
       "credentialsSource": "remote",
       "android": {
         "buildType": "app-bundle"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://api-server-chi-pink.vercel.app"
       }
     }
   },
