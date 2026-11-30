@@ -1,13 +1,14 @@
-import { Text, StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import { Tabs } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { Colors } from '../../constants/Colors';
 import { useThemeColors } from '../../hooks/useThemeColors';
 
-function TabIcon({ emoji, focused }: { emoji: string; focused: boolean }) {
-  return (
-    <Text style={[styles.icon, { opacity: focused ? 1 : 0.4 }]}>
-      {emoji}
-    </Text>
+type IconName = keyof typeof Ionicons.glyphMap;
+
+function tabIcon(active: IconName, inactive: IconName) {
+  return ({ focused, color }: { focused: boolean; color: string }) => (
+    <Ionicons name={focused ? active : inactive} size={24} color={color} />
   );
 }
 
@@ -20,46 +21,30 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: Colors.primary,
         tabBarInactiveTintColor: colors.textTertiary,
-        tabBarStyle: {
-          backgroundColor: colors.isDark ? 'rgba(11,11,20,0.97)' : 'rgba(250,250,252,0.97)',
-          borderTopWidth: 0.5,
-          borderTopColor: colors.border,
-          height: 84,
-          paddingBottom: 24,
-          paddingTop: 10,
-        },
-        tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: '600',
-          letterSpacing: 0.2,
-        },
+        tabBarStyle: [
+          styles.tabBar,
+          {
+            backgroundColor: colors.isDark ? 'rgba(11,11,20,0.98)' : 'rgba(255,255,255,0.98)',
+            borderTopColor: colors.border,
+          },
+        ],
+        tabBarLabelStyle: styles.label,
       }}
     >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Practice',
-          tabBarIcon: ({ focused }) => <TabIcon emoji="💬" focused={focused} />,
-        }}
-      />
-      <Tabs.Screen
-        name="progress"
-        options={{
-          title: 'Progress',
-          tabBarIcon: ({ focused }) => <TabIcon emoji="📊" focused={focused} />,
-        }}
-      />
-      <Tabs.Screen
-        name="settings"
-        options={{
-          title: 'Settings',
-          tabBarIcon: ({ focused }) => <TabIcon emoji="⚙️" focused={focused} />,
-        }}
-      />
+      <Tabs.Screen name="index" options={{ title: 'Practice', tabBarIcon: tabIcon('chatbubbles', 'chatbubbles-outline') }} />
+      <Tabs.Screen name="progress" options={{ title: 'Progress', tabBarIcon: tabIcon('stats-chart', 'stats-chart-outline') }} />
+      <Tabs.Screen name="settings" options={{ title: 'Settings', tabBarIcon: tabIcon('settings', 'settings-outline') }} />
     </Tabs>
   );
 }
 
 const styles = StyleSheet.create({
-  icon: { fontSize: 22 },
+  tabBar: {
+    borderTopWidth: StyleSheet.hairlineWidth,
+    height: Platform.OS === 'ios' ? 86 : 68,
+    paddingBottom: Platform.OS === 'ios' ? 26 : 10,
+    paddingTop: 8,
+    elevation: 0,
+  },
+  label: { fontSize: 11, fontWeight: '600', letterSpacing: 0.2 },
 });

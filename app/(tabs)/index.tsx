@@ -1,28 +1,46 @@
 import { useState, useMemo } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, FlatList, Alert } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Alert } from 'react-native';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SCENARIOS, Scenario, ScenarioLevel, LEVEL_LABELS, LEVEL_COLORS } from '../../constants/Scenarios';
-import { useUserStore, currentUsage } from '../../stores/useUserStore';
+import { LinearGradient } from 'expo-linear-gradient';
+import Animated, { FadeInDown } from 'react-native-reanimated';
+import { SCENARIOS, FREE_TALK_SCENARIO, Scenario, ScenarioLevel, LEVEL_LABELS, LEVEL_COLORS } from '../../constants/Scenarios';
+import { useUserStore, currentUsage, getTodayKey } from '../../stores/useUserStore';
 import { useEffectiveTier } from '../../hooks/useEffectiveTier';
 import { useRewardedAd } from '../../hooks/useRewardedAd';
 import { getRemainingSeconds, canEarnMinutesByAd } from '../../services/usageService';
 import AdBanner from '../../components/AdBanner';
+import PressableScale from '../../components/ui/PressableScale';
+import ProgressRing from '../../components/ui/ProgressRing';
 import { Colors } from '../../constants/Colors';
+import { Gradients, Radius, Spacing, Typography, elevation } from '../../constants/Theme';
 import { useThemeColors, type ThemeColors } from '../../hooks/useThemeColors';
 import { useTranslation } from '../../hooks/useTranslation';
 
 const LEVEL_FILTERS: Array<ScenarioLevel | 'all'> = ['all', 'beginner', 'intermediate', 'advanced'];
 
 function getDailyChallenge(): Scenario {
-  const seed = parseInt(new Date().toISOString().split('T')[0].replace(/-/g, ''), 10);
+  const seed = parseInt(getTodayKey().replace(/-/g, ''), 10);
   return SCENARIOS[seed % SCENARIOS.length];
+}
+
+/** Local-date keys for Monday..Sunday of the current week. */
+function getCurrentWeekKeys(): string[] {
+  const now = new Date();
+  const mondayOffset = (now.getDay() + 6) % 7;
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(now);
+    d.setDate(now.getDate() - mondayOffset + i);
+    return getTodayKey(d);
+  });
 }
 
 export default function HomeScreen() {
   const [activeFilter, setActiveFilter] = useState<ScenarioLevel | 'all'>('all');
   const profile = useUserStore((s) => s.profile);
   const usageToday = currentUsage(useUserStore((s) => s.usageToday));
+  const dailyGoal = useUserStore((s) => s.dailyGoalMinutes);
+  const practiceDays = useUserStore((s) => s.practiceDays);
   const tier = useEffectiveTier();
   const isPro = tier === 'pro';
   const { isLoaded: adLoaded, showAd } = useRewardedAd();
@@ -34,10 +52,15 @@ export default function HomeScreen() {
   const displayMinutes = remainingSeconds === null ? '∞' : String(Math.floor(remainingSeconds / 60));
   const canWatchAd = canEarnMinutesByAd(tier, usageToday);
   const dailyChallenge = useMemo(() => getDailyChallenge(), []);
+  const weekKeys = useMemo(() => getCurrentWeekKeys(), []);
+  const todayKey = getTodayKey();
 
-  const filtered = activeFilter === 'all'
-    ? SCENARIOS
-    : SCENARIOS.filter((s) => s.level === activeFilter);
+  const minutesToday = Math.floor(usageToday.minutesUsed);
+  const goalProgress = dailyGoal > 0 ? usageToday.minutesUsed / dailyGoal : 0;
+  const goalDone = goalProgress >= 1;
+  const streak = profile?.streakDays ?? 0;
+
+  const filtered = activeFilter === 'all' ? SCENARIOS : SCENARIOS.filter((s) => s.level === activeFilter);
 
   async function handleWatchAd() {
     if (!adLoaded) {
@@ -48,306 +71,253 @@ export default function HomeScreen() {
     if (!earned) Alert.alert(t.errors.adNotReady);
   }
 
+  /** Returns false (and explains why) when the user can't start a conversation now. */
+  function ensureTimeLeft(): boolean {
+    if (remainingSeconds === null || remainingSeconds >= 30) return true;
+    type AlertButton = { text: string; style?: 'cancel' | 'default'; onPress?: () => void };
+    const buttons: AlertButton[] = [{ text: t.home.cancel, style: 'cancel' }];
+    if (canWatchAd) buttons.push({ text: t.chat.watchAdBtn(adLoaded), onPress: handleWatchAd });
+    buttons.push({ text: t.chat.goPro, onPress: () => router.push('/paywall') });
+    Alert.alert(t.home.dailyLimit, canWatchAd ? t.home.outOfTimeMsg : t.home.capReachedMsg, buttons);
+    return false;
+  }
+
   function handleScenario(scenario: Scenario) {
     if (scenario.isPremium && !isPro) {
       router.push('/paywall');
       return;
     }
-    if (remainingSeconds !== null && remainingSeconds < 30) {
-      type AlertButton = { text: string; style?: 'cancel' | 'default'; onPress?: () => void };
-      const buttons: AlertButton[] = [{ text: t.home.cancel, style: 'cancel' }];
-      if (canWatchAd) buttons.push({ text: t.chat.watchAdBtn(adLoaded), onPress: handleWatchAd });
-      buttons.push({ text: t.chat.goPro, onPress: () => router.push('/paywall') });
-      Alert.alert(t.home.dailyLimit, canWatchAd ? t.home.outOfTimeMsg : t.home.capReachedMsg, buttons);
+    if (!ensureTimeLeft()) return;
+    router.push({ pathname: '/chat/[scenarioId]', params: { scenarioId: scenario.id } });
+  }
+
+  function handleFreeTalk() {
+    if (!isPro) {
+      router.push('/paywall');
       return;
     }
-    router.push(`/chat/${scenario.id}`);
+    router.push('/free-talk');
   }
 
   return (
-    <SafeAreaView style={styles.container}>
-      {/* Header */}
-      <View style={styles.header}>
-        <View>
-          <Text style={styles.greeting}>{t.home.greeting}</Text>
-          <Text style={styles.levelBadge}>
-            <Text style={styles.levelValue}>{(profile?.level ?? 'beginner').toUpperCase()}</Text>
-          </Text>
+    <SafeAreaView style={styles.container} edges={['top']}>
+      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+        {/* Header */}
+        <View style={styles.header}>
+          <View style={styles.headerText}>
+            <Text style={styles.overline}>{(profile?.level ?? 'beginner').toUpperCase()}</Text>
+            <Text style={styles.greeting}>{t.home.greeting}</Text>
+          </View>
+          <View style={styles.headerPills}>
+            <View style={styles.pill}>
+              <Text style={styles.pillEmoji}>{streak > 0 ? '🔥' : '💤'}</Text>
+              <Text style={styles.pillText}>{streak}</Text>
+            </View>
+            <PressableScale style={styles.pill} onPress={isPro ? undefined : () => router.push('/paywall')} haptic={isPro ? 'none' : 'light'}>
+              <Text style={styles.pillEmoji}>⏱</Text>
+              <Text style={styles.pillText}>{displayMinutes}m</Text>
+            </PressableScale>
+          </View>
         </View>
-        <TouchableOpacity
-          style={styles.timerBadge}
-          onPress={isPro ? undefined : () => router.push('/paywall')}
-        >
-          <Text style={styles.timerEmoji}>⏱</Text>
-          <Text style={styles.timerText}>{displayMinutes} min</Text>
-        </TouchableOpacity>
-      </View>
 
-      {canWatchAd && (
-        <TouchableOpacity style={styles.watchAdButton} onPress={handleWatchAd} activeOpacity={0.85}>
-          <Text style={styles.watchAdText}>▶  {t.home.watchAd}</Text>
-        </TouchableOpacity>
-      )}
+        {/* Daily goal */}
+        <Animated.View entering={FadeInDown.duration(400)} style={styles.goalCard}>
+          <ProgressRing size={92} strokeWidth={10} progress={goalProgress} colors={goalDone ? Gradients.success : Gradients.brand} trackColor={colors.shimmer}>
+            <Text style={styles.ringValue}>{minutesToday}</Text>
+            <Text style={styles.ringUnit}>/ {dailyGoal}m</Text>
+          </ProgressRing>
+          <View style={styles.goalInfo}>
+            <Text style={styles.goalTitle}>{t.home.goalTitle}</Text>
+            <Text style={styles.goalSub}>{goalDone ? t.home.goalDone : t.home.goalKeep}</Text>
+            <Text style={styles.streakText}>{t.home.streak(streak)}</Text>
+            <View style={styles.weekRow}>
+              {weekKeys.map((key, i) => {
+                const done = practiceDays.includes(key);
+                const isToday = key === todayKey;
+                return (
+                  <View key={key} style={styles.dayCol}>
+                    <View style={[styles.dayDot, done && styles.dayDotDone, isToday && !done && styles.dayDotToday]}>
+                      {done && <Text style={styles.dayCheck}>✓</Text>}
+                    </View>
+                    <Text style={[styles.dayLabel, isToday && styles.dayLabelToday]}>{t.home.weekdays[i]}</Text>
+                  </View>
+                );
+              })}
+            </View>
+          </View>
+        </Animated.View>
 
-      {/* Daily Challenge */}
-      <TouchableOpacity style={styles.challenge} onPress={() => handleScenario(dailyChallenge)} activeOpacity={0.85}>
-        <View style={styles.challengeGlow} />
-        <View style={styles.challengeLeft}>
-          <Text style={styles.challengeTag}>✦  오늘의 챌린지</Text>
-          <Text style={styles.challengeTitle}>{dailyChallenge.emoji}  {dailyChallenge.titleEn}</Text>
-        </View>
-        <Text style={styles.challengeArrow}>›</Text>
-      </TouchableOpacity>
-
-      {/* Level Filter */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
-        {LEVEL_FILTERS.map((f) => (
-          <TouchableOpacity
-            key={f}
-            style={[styles.filterChip, activeFilter === f && styles.filterChipActive]}
-            onPress={() => setActiveFilter(f)}
-            activeOpacity={0.7}
-          >
-            <Text style={[styles.filterText, activeFilter === f && styles.filterTextActive]}>
-              {f === 'all' ? t.home.filterAll : LEVEL_LABELS[f]}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
-
-      <FlatList
-        data={filtered as Scenario[]}
-        keyExtractor={(item) => item.id}
-        numColumns={2}
-        contentContainerStyle={styles.grid}
-        columnWrapperStyle={styles.gridRow}
-        showsVerticalScrollIndicator={false}
-        renderItem={({ item }) => (
-          <ScenarioCard
-            scenario={item}
-            isLocked={item.isPremium && !isPro}
-            onPress={() => handleScenario(item)}
-            colors={colors}
-          />
+        {canWatchAd && (
+          <PressableScale style={styles.watchAdButton} onPress={handleWatchAd}>
+            <Text style={styles.watchAdText}>▶  {t.home.watchAd}</Text>
+          </PressableScale>
         )}
-      />
+
+        {/* Free Talk */}
+        <Animated.View entering={FadeInDown.delay(80).duration(400)}>
+          <PressableScale onPress={handleFreeTalk} haptic="medium" style={styles.heroShadow}>
+            <LinearGradient colors={Gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.heroCard}>
+              <View style={styles.heroTextWrap}>
+                <View style={styles.heroTagRow}>
+                  <Text style={styles.heroTag}>{FREE_TALK_SCENARIO.emoji}  {t.home.freeTalkTitle.toUpperCase()}</Text>
+                  {!isPro && <Text style={styles.proTag}>PRO</Text>}
+                </View>
+                <Text style={styles.heroTitle}>{t.home.freeTalkDesc}</Text>
+              </View>
+              <Text style={styles.heroArrow}>→</Text>
+            </LinearGradient>
+          </PressableScale>
+        </Animated.View>
+
+        {/* Daily challenge */}
+        <Animated.View entering={FadeInDown.delay(140).duration(400)}>
+          <PressableScale style={styles.challenge} onPress={() => handleScenario(dailyChallenge)}>
+            <Text style={styles.challengeEmoji}>{dailyChallenge.emoji}</Text>
+            <View style={styles.challengeText}>
+              <Text style={styles.challengeTag}>✦  {t.home.dailyChallenge.toUpperCase()}</Text>
+              <Text style={styles.challengeTitle} numberOfLines={1}>{dailyChallenge.titleEn}</Text>
+            </View>
+            <Text style={styles.chevron}>›</Text>
+          </PressableScale>
+        </Animated.View>
+
+        {/* Scenarios */}
+        <Text style={styles.sectionTitle}>{t.home.scenarios}</Text>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filterRow}>
+          {LEVEL_FILTERS.map((f) => (
+            <PressableScale
+              key={f}
+              style={[styles.filterChip, activeFilter === f && styles.filterChipActive]}
+              onPress={() => setActiveFilter(f)}
+            >
+              <Text style={[styles.filterText, activeFilter === f && styles.filterTextActive]}>
+                {f === 'all' ? t.home.filterAll : LEVEL_LABELS[f]}
+              </Text>
+            </PressableScale>
+          ))}
+        </ScrollView>
+
+        <View style={styles.grid}>
+          {filtered.map((item) => (
+            <ScenarioCard
+              key={item.id}
+              scenario={item}
+              isLocked={item.isPremium && !isPro}
+              onPress={() => handleScenario(item)}
+              styles={styles}
+            />
+          ))}
+        </View>
+      </ScrollView>
       <AdBanner />
     </SafeAreaView>
   );
 }
 
-function ScenarioCard({
-  scenario,
-  isLocked,
-  onPress,
-  colors,
-}: {
+function ScenarioCard({ scenario, isLocked, onPress, styles }: {
   scenario: Scenario;
   isLocked: boolean;
   onPress: () => void;
-  colors: ThemeColors;
+  styles: ReturnType<typeof createStyles>;
 }) {
-  const styles = useMemo(() => createStyles(colors), [colors]);
   return (
-    <TouchableOpacity
-      style={[styles.card, isLocked && styles.cardLocked]}
-      onPress={onPress}
-      activeOpacity={0.75}
-    >
+    <PressableScale style={[styles.card, isLocked && styles.cardLocked]} onPress={onPress}>
       {isLocked && (
         <View style={styles.lockBadge}>
           <Text style={styles.lockText}>PRO</Text>
         </View>
       )}
-      <Text style={styles.cardEmoji}>{scenario.emoji}</Text>
-      <Text style={styles.cardTitle} numberOfLines={2}>{scenario.titleEn}</Text>
-      <View style={[styles.levelTag, { backgroundColor: LEVEL_COLORS[scenario.level] + '18' }]}>
-        <Text style={[styles.levelTagText, { color: LEVEL_COLORS[scenario.level] }]}>
-          {LEVEL_LABELS[scenario.level]}
-        </Text>
+      <View style={styles.cardEmojiWrap}>
+        <Text style={styles.cardEmoji}>{scenario.emoji}</Text>
       </View>
-      <Text style={styles.cardTime}>~{scenario.estimatedMinutes} min</Text>
-    </TouchableOpacity>
+      <Text style={styles.cardTitle} numberOfLines={2}>{scenario.titleEn}</Text>
+      <View style={styles.cardFooter}>
+        <View style={[styles.levelTag, { backgroundColor: LEVEL_COLORS[scenario.level] + '1F' }]}>
+          <Text style={[styles.levelTagText, { color: LEVEL_COLORS[scenario.level] }]}>{LEVEL_LABELS[scenario.level]}</Text>
+        </View>
+        <Text style={styles.cardTime}>~{scenario.estimatedMinutes}m</Text>
+      </View>
+    </PressableScale>
   );
 }
 
 function createStyles(colors: ThemeColors) {
+  const cardBase = {
+    backgroundColor: colors.surface,
+    borderRadius: Radius.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    ...elevation(colors.isDark, 1),
+  };
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: colors.background },
+    scroll: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.xxxl },
 
-    header: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      paddingHorizontal: 22,
-      paddingTop: 6,
-      paddingBottom: 18,
-    },
-    greeting: {
-      fontSize: 24,
-      fontWeight: '800',
-      color: colors.text,
-      letterSpacing: -0.5,
-    },
-    levelBadge: {
-      fontSize: 11,
-      color: colors.textSecondary,
-      marginTop: 3,
-      letterSpacing: 1.2,
-    },
-    levelValue: {
-      color: Colors.primary,
-      fontWeight: '700',
-    },
-    timerBadge: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      backgroundColor: colors.surface,
-      borderWidth: 1,
-      borderColor: colors.border,
-      paddingHorizontal: 14,
-      paddingVertical: 9,
-      borderRadius: 24,
-      gap: 5,
-    },
-    timerEmoji: { fontSize: 14 },
+    header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: Spacing.xs, paddingTop: Spacing.sm, paddingBottom: Spacing.lg },
+    headerText: { flex: 1 },
+    overline: { ...Typography.overline, color: Colors.primary },
+    greeting: { ...Typography.title, color: colors.text, marginTop: 2 },
+    headerPills: { flexDirection: 'row', gap: Spacing.sm },
+    pill: { ...cardBase, flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: Spacing.md, paddingVertical: 8, borderRadius: Radius.pill },
+    pillEmoji: { fontSize: 14 },
+    pillText: { fontSize: 14, fontWeight: '700', color: colors.text },
+
+    goalCard: { ...cardBase, flexDirection: 'row', alignItems: 'center', gap: Spacing.lg, padding: Spacing.lg, borderRadius: Radius.xl, marginBottom: Spacing.md },
+    ringValue: { fontSize: 24, fontWeight: '800', color: colors.text, letterSpacing: -0.5 },
+    ringUnit: { fontSize: 11, fontWeight: '600', color: colors.textTertiary },
+    goalInfo: { flex: 1 },
+    goalTitle: { ...Typography.headline, color: colors.text },
+    goalSub: { fontSize: 13, color: colors.textSecondary, marginTop: 2 },
+    streakText: { fontSize: 12, fontWeight: '700', color: '#FF7A3D', marginTop: Spacing.sm },
+    weekRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: Spacing.sm },
+    dayCol: { alignItems: 'center', gap: 3 },
+    dayDot: { width: 20, height: 20, borderRadius: 10, backgroundColor: colors.shimmer, justifyContent: 'center', alignItems: 'center' },
+    dayDotDone: { backgroundColor: Colors.success },
+    dayDotToday: { borderWidth: 2, borderColor: Colors.primary, backgroundColor: 'transparent' },
+    dayCheck: { fontSize: 11, fontWeight: '800', color: '#FFFFFF' },
+    dayLabel: { fontSize: 10, fontWeight: '600', color: colors.textTertiary },
+    dayLabelToday: { color: Colors.primary },
+
     watchAdButton: {
-      marginHorizontal: 16,
-      marginBottom: 12,
-      paddingVertical: 12,
-      borderRadius: 16,
-      alignItems: 'center',
-      backgroundColor: colors.isDark ? 'rgba(45,212,191,0.14)' : 'rgba(45,212,191,0.10)',
-      borderWidth: 1,
-      borderColor: 'rgba(45,212,191,0.35)',
+      marginBottom: Spacing.md, paddingVertical: Spacing.md, borderRadius: Radius.lg, alignItems: 'center',
+      backgroundColor: colors.isDark ? 'rgba(45,212,191,0.14)' : 'rgba(45,212,191,0.10)', borderWidth: 1, borderColor: 'rgba(45,212,191,0.35)',
     },
-    watchAdText: { fontSize: 14, fontWeight: '700', color: Colors.teal, letterSpacing: 0.2 },
-    timerText: {
-      fontSize: 14,
-      fontWeight: '700',
-      color: colors.text,
-      letterSpacing: -0.2,
-    },
+    watchAdText: { fontSize: 14, fontWeight: '700', color: Colors.teal },
 
-    challenge: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      marginHorizontal: 16,
-      marginBottom: 16,
-      backgroundColor: colors.isDark ? 'rgba(28,176,246,0.10)' : 'rgba(28,176,246,0.06)',
-      borderRadius: 20,
-      padding: 18,
-      borderWidth: 2,
-      borderBottomWidth: 5,
-      borderColor: 'rgba(28,176,246,0.30)',
-      overflow: 'hidden',
-    },
-    challengeGlow: {
-      position: 'absolute',
-      top: -40,
-      right: -30,
-      width: 120,
-      height: 120,
-      borderRadius: 60,
-      backgroundColor: 'rgba(28,176,246,0.12)',
-    },
-    challengeLeft: { flex: 1 },
-    challengeTag: {
-      fontSize: 11,
-      fontWeight: '700',
-      color: Colors.primary,
-      marginBottom: 5,
-      letterSpacing: 0.8,
-    },
-    challengeTitle: {
-      fontSize: 16,
-      fontWeight: '700',
-      color: colors.text,
-      letterSpacing: -0.2,
-    },
-    challengeArrow: {
-      fontSize: 28,
-      color: Colors.primary,
-      fontWeight: '300',
-      marginLeft: 8,
-    },
+    heroShadow: { borderRadius: Radius.xl, marginBottom: Spacing.md, ...elevation(colors.isDark, 2) },
+    heroCard: { borderRadius: Radius.xl, padding: Spacing.xl, flexDirection: 'row', alignItems: 'center' },
+    heroTextWrap: { flex: 1 },
+    heroTagRow: { flexDirection: 'row', alignItems: 'center', gap: Spacing.sm },
+    heroTag: { ...Typography.overline, color: 'rgba(255,255,255,0.85)' },
+    proTag: { fontSize: 10, fontWeight: '800', color: '#5A3A00', backgroundColor: '#F7D774', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6, overflow: 'hidden' },
+    heroTitle: { ...Typography.headline, color: '#FFFFFF', marginTop: Spacing.sm, lineHeight: 23 },
+    heroArrow: { fontSize: 24, color: '#FFFFFF', fontWeight: '700', marginLeft: Spacing.md },
 
-    filterRow: {
-      paddingHorizontal: 16,
-      paddingBottom: 14,
-      gap: 8,
-    },
-    filterChip: {
-      paddingHorizontal: 18,
-      paddingVertical: 8,
-      borderRadius: 24,
-      borderWidth: 2,
-      borderBottomWidth: 4,
-      borderColor: colors.borderStrong,
-      backgroundColor: colors.surface,
-    },
-    filterChipActive: {
-      backgroundColor: Colors.primary,
-      borderColor: Colors.primaryDark,
-      borderBottomWidth: 2,
-      transform: [{ translateY: 2 }],
-    },
-    filterText: {
-      fontSize: 13,
-      fontWeight: '600',
-      color: colors.textSecondary,
-      letterSpacing: 0.1,
-    },
-    filterTextActive: { color: '#FFFFFF' },
+    challenge: { ...cardBase, flexDirection: 'row', alignItems: 'center', gap: Spacing.md, padding: Spacing.lg, marginBottom: Spacing.xl },
+    challengeEmoji: { fontSize: 30 },
+    challengeText: { flex: 1 },
+    challengeTag: { ...Typography.overline, fontSize: 10, color: Colors.primary },
+    challengeTitle: { ...Typography.headline, color: colors.text, marginTop: 3 },
+    chevron: { fontSize: 26, color: colors.textTertiary, fontWeight: '300' },
 
-    grid: { paddingHorizontal: 12, paddingBottom: 32 },
-    gridRow: { justifyContent: 'space-between', marginBottom: 12 },
+    sectionTitle: { ...Typography.title, fontSize: 19, color: colors.text, marginBottom: Spacing.md, paddingHorizontal: Spacing.xs },
+    filterRow: { gap: Spacing.sm, paddingBottom: Spacing.lg, paddingHorizontal: Spacing.xs },
+    filterChip: { paddingHorizontal: Spacing.lg, paddingVertical: 9, borderRadius: Radius.pill, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+    filterChipActive: { backgroundColor: colors.text, borderColor: colors.text },
+    filterText: { fontSize: 13, fontWeight: '600', color: colors.textSecondary },
+    filterTextActive: { color: colors.background },
 
-    card: {
-      flex: 1,
-      margin: 6,
-      padding: 18,
-      backgroundColor: colors.card,
-      borderRadius: 22,
-      borderWidth: 2,
-      borderBottomWidth: 5,
-      borderColor: colors.borderStrong,
-    },
-    cardLocked: { opacity: 0.6 },
-    lockBadge: {
-      position: 'absolute',
-      top: 12,
-      right: 12,
-      backgroundColor: colors.isDark ? 'rgba(240,192,64,0.15)' : 'rgba(240,192,64,0.15)',
-      borderWidth: 1,
-      borderColor: 'rgba(240,192,64,0.30)',
-      paddingHorizontal: 8,
-      paddingVertical: 2,
-      borderRadius: 8,
-    },
-    lockText: {
-      fontSize: 9,
-      fontWeight: '800',
-      color: Colors.gold,
-      letterSpacing: 0.8,
-    },
-    cardEmoji: { fontSize: 34, marginBottom: 10 },
-    cardTitle: {
-      fontSize: 14,
-      fontWeight: '700',
-      color: colors.text,
-      marginBottom: 10,
-      lineHeight: 20,
-      letterSpacing: -0.2,
-    },
-    levelTag: {
-      alignSelf: 'flex-start',
-      paddingHorizontal: 8,
-      paddingVertical: 3,
-      borderRadius: 8,
-      marginBottom: 8,
-    },
-    levelTagText: { fontSize: 10, fontWeight: '700', letterSpacing: 0.3 },
-    cardTime: { fontSize: 11, color: colors.textTertiary, fontWeight: '500' },
+    grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: Spacing.md },
+    card: { ...cardBase, width: '48.5%', padding: Spacing.lg, minHeight: 150 },
+    cardLocked: { opacity: 0.78 },
+    lockBadge: { position: 'absolute', top: Spacing.md, right: Spacing.md, backgroundColor: colors.lockBg, paddingHorizontal: 7, paddingVertical: 3, borderRadius: 7 },
+    lockText: { fontSize: 9, fontWeight: '800', color: colors.lockText, letterSpacing: 0.8 },
+    cardEmojiWrap: { width: 46, height: 46, borderRadius: Radius.md, backgroundColor: colors.primaryTint, justifyContent: 'center', alignItems: 'center', marginBottom: Spacing.md },
+    cardEmoji: { fontSize: 24 },
+    cardTitle: { fontSize: 15, fontWeight: '700', color: colors.text, letterSpacing: -0.2, lineHeight: 20, flex: 1 },
+    cardFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: Spacing.md },
+    levelTag: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 7 },
+    levelTagText: { fontSize: 10, fontWeight: '700' },
+    cardTime: { fontSize: 11, fontWeight: '600', color: colors.textTertiary },
   });
 }

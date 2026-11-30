@@ -14,8 +14,11 @@ import {
 import * as Speech from 'expo-speech';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as StoreReview from 'expo-store-review';
+import * as Haptics from 'expo-haptics';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Gradients } from '../../constants/Theme';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { SCENARIOS } from '../../constants/Scenarios';
+import { SCENARIOS, FREE_TALK_SCENARIO } from '../../constants/Scenarios';
 import { useConversationStore } from '../../stores/useConversationStore';
 import { useUserStore, currentUsage } from '../../stores/useUserStore';
 import { useEffectiveTier } from '../../hooks/useEffectiveTier';
@@ -31,11 +34,13 @@ import { useVocabStore } from '../../stores/useVocabStore';
 import { Message } from '../../types';
 
 export default function ChatScreen() {
-  const { scenarioId } = useLocalSearchParams<{ scenarioId: string }>();
+  const { scenarioId, topic } = useLocalSearchParams<{ scenarioId: string; topic?: string }>();
   const [inputText, setInputText] = useState('');
   const flatListRef = useRef<FlatList>(null);
 
-  const scenario = SCENARIOS.find((s) => s.id === scenarioId);
+  const isFreeTalk = scenarioId === FREE_TALK_SCENARIO.id;
+  const freeTopic = isFreeTalk ? (topic ?? '').trim().slice(0, 120) : undefined;
+  const scenario = isFreeTalk ? FREE_TALK_SCENARIO : SCENARIOS.find((s) => s.id === scenarioId);
   const colors = useThemeColors();
   const t = useTranslation();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -72,8 +77,9 @@ export default function ChatScreen() {
     const usage = currentUsage(useUserStore.getState().usageToday);
     const allowance = getRemainingSeconds(tier, usage);
     if (allowance !== null && allowance < 30) { router.back(); return; }
+    if (isFreeTalk && (!isPro || !freeTopic)) { router.replace('/paywall'); return; }
     finalizedRef.current = false;
-    startSession(scenario, allowance);
+    startSession(scenario, allowance, freeTopic);
     sendInitialMessage(scenario.id, profile?.level ?? 'beginner');
     // Record usage even when the user leaves via swipe-back / hardware back.
     return () => { finalizeSession(); };
@@ -105,7 +111,7 @@ export default function ChatScreen() {
     if (!profile) return;
     setLoading(true);
     try {
-      const res = await sendMessage({ messages: [], scenarioId: sid, userLevel: level, isPremium: isPro, deviceId: profile.deviceId });
+      const res = await sendMessage({ messages: [], scenarioId: sid, userLevel: level, isPremium: isPro, deviceId: profile.deviceId, customTopic: freeTopic });
       addMessage('assistant', res.content);
     } catch {
       addMessage('assistant', "안녕하세요! 준비됐나요? Let's practice Korean! 😊\n\n💡 피드백:\n- 문법: N/A\n- 자연스러움: N/A");
@@ -127,13 +133,14 @@ export default function ChatScreen() {
     }
 
     setInputText('');
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     addMessage('user', text);
     setLoading(true);
 
     try {
       const messages = currentSession.messages.map((m) => ({ role: m.role as 'user' | 'assistant', content: m.content }));
       messages.push({ role: 'user', content: text });
-      const res = await sendMessage({ messages, scenarioId: currentSession.scenario.id, userLevel: profile.level, isPremium: isPro, deviceId: profile.deviceId });
+      const res = await sendMessage({ messages, scenarioId: currentSession.scenario.id, userLevel: profile.level, isPremium: isPro, deviceId: profile.deviceId, customTopic: currentSession.customTopic });
       addMessage('assistant', res.content);
     } catch {
       addMessage('assistant', t.errors.apiError);
@@ -179,13 +186,19 @@ export default function ChatScreen() {
   }
 
   async function handleEndSession() {
+    const hadTurns = (useConversationStore.getState().currentSession?.turnsUsed ?? 0) > 0;
     finalizeSession();
 
     const completedCount = sessionHistory.length + 1;
     if ([3, 10, 30].includes(completedCount) && await StoreReview.hasAction()) {
       await StoreReview.requestReview();
     }
-    router.back();
+    const endedId = useConversationStore.getState().lastEndedSessionId;
+    if (hadTurns && endedId) {
+      router.replace({ pathname: '/report/[sessionId]', params: { sessionId: endedId } });
+    } else {
+      router.back();
+    }
   }
 
   if (!scenario) return null;
@@ -205,7 +218,7 @@ export default function ChatScreen() {
         </TouchableOpacity>
         <View style={styles.headerCenter}>
           <Text style={styles.headerEmoji}>{scenario.emoji}</Text>
-          <Text style={styles.headerTitle} numberOfLines={1}>{scenario.titleEn}</Text>
+          <Text style={styles.headerTitle} numberOfLines={1}>{freeTopic || scenario.titleEn}</Text>
         </View>
         <View style={[styles.timerChip, isTimeWarning && styles.timerChipWarning]}>
           <Text style={[styles.timerText, isTimeWarning && styles.timerTextWarning]}>
@@ -311,11 +324,15 @@ function MessageBubble({ message, colors, feedbackLabel, onLongPress }: {
         <TouchableOpacity
           onLongPress={onLongPress}
           activeOpacity={onLongPress ? 0.75 : 1}
-          style={[styles.bubble, isUser ? styles.bubbleUser : styles.bubbleAssistant]}
+          style={isUser ? styles.bubbleUserShadow : [styles.bubble, styles.bubbleAssistant]}
         >
-          <Text style={[styles.bubbleText, isUser ? styles.bubbleTextUser : styles.bubbleTextAssistant]}>
-            {mainText}
-          </Text>
+          {isUser ? (
+            <LinearGradient colors={Gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.bubble, styles.bubbleUser]}>
+              <Text style={[styles.bubbleText, styles.bubbleTextUser]}>{mainText}</Text>
+            </LinearGradient>
+          ) : (
+            <Text style={[styles.bubbleText, styles.bubbleTextAssistant]}>{mainText}</Text>
+          )}
         </TouchableOpacity>
         {!isUser && (
           <TouchableOpacity style={styles.ttsButton} onPress={handleSpeak} activeOpacity={0.7}>
@@ -398,14 +415,15 @@ function createStyles(colors: ThemeColors) {
     bubbleColumn: { flex: 1, maxWidth: '82%' },
 
     bubble: { borderRadius: 22, paddingHorizontal: 16, paddingVertical: 12 },
-    bubbleUser: {
-      backgroundColor: Colors.primary,
-      borderBottomRightRadius: 6,
+    bubbleUser: { borderBottomRightRadius: 6 },
+    bubbleUserShadow: {
       alignSelf: 'flex-end',
-      shadowColor: Colors.primary,
-      shadowOffset: { width: 0, height: 3 },
-      shadowOpacity: 0.25,
-      shadowRadius: 8,
+      borderRadius: 22,
+      borderBottomRightRadius: 6,
+      shadowColor: '#4F6BFF',
+      shadowOffset: { width: 0, height: 4 },
+      shadowOpacity: 0.28,
+      shadowRadius: 10,
       elevation: 4,
     },
     bubbleAssistant: {

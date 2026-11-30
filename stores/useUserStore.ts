@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { UserProfile, UsageRecord } from '../types';
+import { DEFAULT_DAILY_GOAL_MINUTES } from '../constants/Theme';
 
 /** Local-date key (YYYY-MM-DD). toISOString() is UTC and would reset limits mid-day in Asia/US. */
 export function getTodayKey(date: Date = new Date()): string {
@@ -19,7 +20,12 @@ interface UserState {
   profile: UserProfile | null;
   usageToday: UsageRecord;
   isOnboarded: boolean;
+  /** Daily practice goal in minutes (goal ring on Home). */
+  dailyGoalMinutes: number;
+  /** Local-date keys (YYYY-MM-DD) of days with practice, newest last, max 120. */
+  practiceDays: string[];
 
+  setDailyGoal: (minutes: number) => void;
   initProfile: () => void;
   setLevel: (level: UserProfile['level']) => void;
   addMinutesUsed: (minutes: number) => void;
@@ -47,6 +53,10 @@ export const useUserStore = create<UserState>()(
       profile: null,
       usageToday: defaultUsage(),
       isOnboarded: false,
+      dailyGoalMinutes: DEFAULT_DAILY_GOAL_MINUTES,
+      practiceDays: [],
+
+      setDailyGoal: (minutes) => set({ dailyGoalMinutes: minutes }),
 
       initProfile: () => {
         const { profile } = get();
@@ -92,9 +102,12 @@ export const useUserStore = create<UserState>()(
       }),
 
       recordPracticeDay: () => {
-        const { profile } = get();
+        const { profile, practiceDays } = get();
         if (!profile) return;
         const today = getTodayKey();
+        if (!practiceDays.includes(today)) {
+          set({ practiceDays: [...practiceDays, today].slice(-120) });
+        }
         if (profile.lastPracticeDate === today) return;
 
         const yesterday = new Date();

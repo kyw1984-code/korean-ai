@@ -10,7 +10,7 @@ export const Colors = {
   teal: '#2DD4BF',
 
   light: {
-    background: '#F5F5FA',
+    background: '#F4F6FB',
     surface: '#FFFFFF',
     surfaceElevated: '#FFFFFF',
     text: '#0D0D1A',
@@ -26,12 +26,12 @@ export const Colors = {
     lockBg: 'rgba(240,192,64,0.10)',
     lockText: '#6B4C00',
     overlay: 'rgba(0,0,0,0.04)',
-    shimmer: '#EEEEF5',
+    shimmer: '#E9ECF5',
   },
   dark: {
-    background: '#08080F',
-    surface: '#111119',
-    surfaceElevated: '#18182A',
+    background: '#0A0B14',
+    surface: '#12131F',
+    surfaceElevated: '#1A1B2B',
     text: '#F0F0FA',
     textSecondary: '#7A7A9A',
     textTertiary: '#4A4A6A',

@@ -8,6 +8,8 @@ import { Colors } from '../constants/Colors';
 import { useThemeColors, type ThemeColors } from '../hooks/useThemeColors';
 import { useTranslation } from '../hooks/useTranslation';
 import { useOfferingPrices } from '../hooks/useOfferingPrices';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Gradients } from '../constants/Theme';
 
 export default function PaywallScreen() {
   const { isLoading } = useSubscriptionStore();
@@ -94,11 +96,12 @@ export default function PaywallScreen() {
 
         {/* CTA Button */}
         <TouchableOpacity
-          style={[styles.ctaButton, isLoading && styles.ctaButtonDisabled]}
+          style={[styles.ctaShadow, isLoading && styles.ctaButtonDisabled]}
           onPress={handlePro}
           activeOpacity={0.85}
           disabled={isLoading}
         >
+          <LinearGradient colors={Gradients.brand} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.ctaButton}>
           {isLoading ? (
             <ActivityIndicator color="#FFFFFF" />
           ) : (
@@ -110,6 +113,7 @@ export default function PaywallScreen() {
               </Text>
             </>
           )}
+          </LinearGradient>
         </TouchableOpacity>
 
         <Text style={styles.legalText}>자동 갱신 · 언제든 취소 가능</Text>
@@ -276,15 +280,21 @@ function createStyles(colors: ThemeColors) {
     planPer: { fontSize: 11, color: colors.textTertiary, marginTop: 2 },
     planPerActive: { color: Colors.primary },
 
+    ctaShadow: {
+      width: '100%',
+      borderRadius: 20,
+      marginBottom: 10,
+      shadowColor: '#4F6BFF',
+      shadowOffset: { width: 0, height: 8 },
+      shadowOpacity: 0.3,
+      shadowRadius: 16,
+      elevation: 6,
+    },
     ctaButton: {
       width: '100%',
-      backgroundColor: Colors.primary,
       borderRadius: 20,
       paddingVertical: 18,
       alignItems: 'center',
-      borderBottomWidth: 5,
-      borderColor: Colors.primaryDark,
-      marginBottom: 10,
     },
     ctaButtonDisabled: { opacity: 0.5, borderBottomWidth: 2, transform: [{ translateY: 3 }] },
     ctaText: { color: '#FFFFFF', fontSize: 18, fontWeight: '800', letterSpacing: -0.2 },

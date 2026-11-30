@@ -113,7 +113,7 @@ export default function ProgressScreen() {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>{t.progress.today}</Text>
             <View style={styles.statsRow}>
-              <StatCard emoji="⏱" value={`${usageToday.minutesUsed}m`} label={t.progress.practiced} colors={colors} accent={Colors.primary} />
+              <StatCard emoji="⏱" value={`${Math.floor(usageToday.minutesUsed)}m`} label={t.progress.practiced} colors={colors} accent={Colors.primary} />
               <StatCard emoji="📺" value={String(usageToday.adsWatched)} label={t.progress.adsWatched} colors={colors} accent={Colors.teal} />
               <StatCard emoji="✅" value={String(usageToday.sessionsCompleted)} label={t.progress.sessions} colors={colors} accent={Colors.gold} />
             </View>
@@ -152,7 +152,8 @@ export default function ProgressScreen() {
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>{t.progress.recentSessions}</Text>
               {sessionHistory.slice(0, 5).map((session) => (
-                <TouchableOpacity key={session.id} style={styles.sessionCard} onPress={() => setReplaySession(session)} activeOpacity={0.75}>
+                <TouchableOpacity key={session.id} style={styles.sessionCard} onPress={() => router.push({ pathname: '/report/[sessionId]', params: { sessionId: session.id } })}
+                  onLongPress={() => setReplaySession(session)} activeOpacity={0.75}>
                   <View style={styles.sessionEmojiContainer}>
                     <Text style={styles.sessionEmoji}>{session.scenario.emoji}</Text>
                   </View>

@@ -1,4 +1,6 @@
 import { create } from 'zustand';
+import { persist, createJSONStorage } from 'zustand/middleware';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Message, ConversationSession, FeedbackData } from '../types';
 import { Scenario } from '../constants/Scenarios';
 
@@ -11,7 +13,9 @@ interface ConversationState {
   secondsElapsed: number;
   sessionHistory: ConversationSession[];
 
-  startSession: (scenario: Scenario, allowanceSeconds: number | null) => void;
+  startSession: (scenario: Scenario, allowanceSeconds: number | null, customTopic?: string) => void;
+  /** Id of the most recently ended session (for the report screen). */
+  lastEndedSessionId: string | null;
   addMessage: (role: Message['role'], content: string, feedback?: FeedbackData) => void;
   endSession: () => void;
   setLoading: (loading: boolean) => void;
@@ -24,14 +28,15 @@ function generateId(): string {
   return `${Date.now()}_${Math.random().toString(36).slice(2)}`;
 }
 
-export const useConversationStore = create<ConversationState>((set, get) => ({
+export const useConversationStore = create<ConversationState>()(persist((set, get) => ({
   currentSession: null,
   isLoading: false,
   timeRemainingSeconds: 0,
   secondsElapsed: 0,
   sessionHistory: [],
+  lastEndedSessionId: null,
 
-  startSession: (scenario, allowanceSeconds) => {
+  startSession: (scenario, allowanceSeconds, customTopic) => {
     set({
       currentSession: {
         id: generateId(),
@@ -40,6 +45,7 @@ export const useConversationStore = create<ConversationState>((set, get) => ({
         startedAt: Date.now(),
         endedAt: null,
         turnsUsed: 0,
+        customTopic,
       },
       timeRemainingSeconds: allowanceSeconds,
       secondsElapsed: 0,
@@ -78,7 +84,8 @@ export const useConversationStore = create<ConversationState>((set, get) => ({
     set({
       currentSession: null,
       timeRemainingSeconds: 0,
-      sessionHistory: [ended, ...sessionHistory].slice(0, 20),
+      sessionHistory: [ended, ...sessionHistory].slice(0, 30),
+      lastEndedSessionId: ended.id,
     });
   },
 
@@ -98,4 +105,9 @@ export const useConversationStore = create<ConversationState>((set, get) => ({
   }),
 
   clearSession: () => set({ currentSession: null, timeRemainingSeconds: 0, secondsElapsed: 0 }),
+}), {
+  name: 'conversation-store',
+  storage: createJSONStorage(() => AsyncStorage),
+  // Only finished sessions persist; an in-progress chat never survives a restart.
+  partialize: (s) => ({ sessionHistory: s.sessionHistory, lastEndedSessionId: s.lastEndedSessionId }),
 }));

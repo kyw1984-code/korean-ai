@@ -8,6 +8,7 @@ import { useSubscription } from '../../hooks/useSubscription';
 import { Colors } from '../../constants/Colors';
 import { useThemeColors, type ThemeColors } from '../../hooks/useThemeColors';
 import { useTranslation } from '../../hooks/useTranslation';
+import { DAILY_GOAL_OPTIONS, Radius, Spacing } from '../../constants/Theme';
 import {
   scheduleDailyReminder,
   cancelDailyReminder,
@@ -19,6 +20,8 @@ type Level = 'beginner' | 'intermediate' | 'advanced';
 export default function SettingsScreen() {
   const profile = useUserStore((s) => s.profile);
   const setLevel = useUserStore((s) => s.setLevel);
+  const dailyGoal = useUserStore((s) => s.dailyGoalMinutes);
+  const setDailyGoal = useUserStore((s) => s.setDailyGoal);
   const { isPro } = useSubscriptionStore();
   const { restore } = useSubscription();
   const colors = useThemeColors();
@@ -73,6 +76,22 @@ export default function SettingsScreen() {
         </View>
 
         {/* Level */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>{t.settings.dailyGoal}</Text>
+          <View style={styles.goalRow}>
+            {DAILY_GOAL_OPTIONS.map((m) => (
+              <TouchableOpacity
+                key={m}
+                style={[styles.goalChip, dailyGoal === m && styles.goalChipActive]}
+                onPress={() => setDailyGoal(m)}
+                activeOpacity={0.8}
+              >
+                <Text style={[styles.goalChipText, dailyGoal === m && styles.goalChipTextActive]}>{t.settings.minutes(m)}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>{t.settings.levelSection}</Text>
           <View style={styles.levelGroup}>
@@ -154,6 +173,14 @@ function createStyles(colors: ThemeColors) {
     },
 
     section: { marginBottom: 28 },
+    goalRow: { flexDirection: 'row', gap: Spacing.sm },
+    goalChip: {
+      flex: 1, paddingVertical: Spacing.md, borderRadius: Radius.md, alignItems: 'center',
+      backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border,
+    },
+    goalChipActive: { backgroundColor: Colors.primary, borderColor: Colors.primary },
+    goalChipText: { fontSize: 14, fontWeight: '700', color: colors.textSecondary },
+    goalChipTextActive: { color: '#FFFFFF' },
     sectionTitle: {
       fontSize: 11,
       fontWeight: '700',

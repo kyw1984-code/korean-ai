@@ -480,3 +480,15 @@ export const LEVEL_COLORS: Record<ScenarioLevel, string> = {
   intermediate: '#3B82F6',
   advanced: '#8B5CF6',
 };
+
+/** Free Talk (Pro): not listed in the grid; the topic comes from the user. */
+export const FREE_TALK_SCENARIO: Scenario = {
+  id: 'free_talk',
+  titleEn: 'Free Talk',
+  titleKo: '자유 대화',
+  descriptionEn: 'Talk about any topic you choose',
+  emoji: '✨',
+  level: 'intermediate',
+  estimatedMinutes: 10,
+  isPremium: true,
+};

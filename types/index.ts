@@ -21,6 +21,8 @@ export interface ConversationSession {
   startedAt: number;
   endedAt: number | null;
   turnsUsed: number;
+  /** Free Talk (Pro): user-written topic instead of a preset scenario. */
+  customTopic?: string;
 }
 
 export interface UserProfile {
@@ -55,6 +57,8 @@ export interface ApiConversationRequest {
   deviceId: string;
   /** RevenueCat app user ID — the server verifies Pro with it instead of trusting isPremium. */
   appUserId?: string | null;
+  /** Free Talk topic (Pro only; server rejects it for non-Pro). */
+  customTopic?: string;
 }
 
 export interface ApiConversationResponse {

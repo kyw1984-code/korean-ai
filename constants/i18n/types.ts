@@ -18,6 +18,16 @@ export interface Translations {
     };
   };
   home: {
+    dailyChallenge: string;
+    goalTitle: string;
+    goalProgress: (done: number, goal: number) => string;
+    goalDone: string;
+    goalKeep: string;
+    streak: (n: number) => string;
+    freeTalkTitle: string;
+    freeTalkDesc: string;
+    scenarios: string;
+    weekdays: string[];
     greeting: string;
     watchAd: string;
     dailyLimit: string;
@@ -68,6 +78,8 @@ export interface Translations {
     upgradeCta: string;
   };
   settings: {
+    dailyGoal: string;
+    minutes: (n: number) => string;
     title: string;
     subscriptionSection: string;
     levelSection: string;
@@ -117,6 +129,34 @@ export interface Translations {
     doneTitle: string;
     doneMsg: string;
     close: string;
+  };
+  freeTalk: {
+    title: string;
+    subtitle: string;
+    placeholder: string;
+    start: string;
+    examples: string[];
+    proOnly: string;
+  };
+  report: {
+    title: string;
+    excellent: string;
+    good: string;
+    keepGoing: string;
+    turns: string;
+    minutes: string;
+    score: string;
+    corrections: string;
+    yourSentence: string;
+    better: string;
+    grammar: string;
+    noCorrections: string;
+    phrases: string;
+    saveAll: string;
+    saved: string;
+    done: string;
+    goalReached: string;
+    practiceAgain: string;
   };
   errors: {
     networkError: string;
