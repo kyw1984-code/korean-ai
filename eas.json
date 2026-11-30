@@ -22,7 +22,9 @@
         "buildType": "app-bundle"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://api-server-chi-pink.vercel.app"
+        "EXPO_PUBLIC_API_URL": "https://api-server-chi-pink.vercel.app",
+        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_kBDJzPWQbGkJdEqDrmSzkpfCtsP",
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_eLjfKzIUOgTfhduzHZezoecljIb"
       }
     }
   },
