@@ -12,12 +12,12 @@
  */
 export const AD_UNIT_IDS = {
   rewarded: {
-    ios: '',
-    android: '',
+    ios: 'ca-app-pub-6220210021054377/2276337833',
+    android: '', // TODO: KoreanTalk (Android) → 광고 단위 → reward
   },
   banner: {
-    ios: '',
-    android: '',
+    ios: 'ca-app-pub-6220210021054377/6678617272',
+    android: '', // TODO: KoreanTalk (Android) → 광고 단위 → banner
   },
 } as const;
 
