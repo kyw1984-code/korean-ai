@@ -310,3 +310,17 @@ UI 작업 완료마다 QA 수행. **상세 명령어는 `.claude/qa-guide.md`에
 - **메타데이터 유효성 실패** → `deliver` / `supply`의 precheck 결과 확인 후 `fastlane/metadata/` 수정
 - **스크린샷 크기 불일치** → `fastlane snapshot` 재실행 또는 `fastlane/screenshots/` 수동 교체
 - **2회 실패** → Plan 모드 전환, Opus로 원인 분석
+
+### ERR-008: .env의 EXPO_PUBLIC_* 값이 EAS 빌드에 누락 → 프로덕션에서 테스트 광고 ID 사용 (수익 0)
+- **날짜:** 2026-11-30
+- **상황:** AdMob 수익이 0. 광고 단위 ID를 `.env`에만 두고 코드 fallback은 Google 테스트 ID
+- **원인:** `.env`는 `.gitignore` 대상이고, EAS 빌드(`--local` 포함)는 `.gitignore`를 따라 프로젝트를 아카이브하므로 `EXPO_PUBLIC_*`가 빌드 시점에 비어 fallback(테스트 ID)이 번들됨
+- **해결:** 비밀이 아닌 값(광고 단위 ID 등)은 `constants/ads.ts`에 직접 기입. 프로덕션에서 테스트/빈 ID면 광고를 끄고 경고(조용한 fallback 금지)
+- **예방:** 빌드에 꼭 필요한 `EXPO_PUBLIC_*` 값은 `.env`에만 두지 말 것 → constants 또는 `eas.json`의 `env`/EAS 환경변수 사용. 프로덕션 코드에 테스트 ID fallback 금지
+
+### ERR-009: toISOString() 날짜 키로 일일 제한/스트릭 계산 → UTC 기준으로 리셋
+- **날짜:** 2026-11-30
+- **상황:** 일일 사용량·연속 학습일이 현지 자정이 아닌 UTC 자정에 리셋 (한국은 오전 9시)
+- **원인:** `new Date().toISOString().split('T')[0]`은 UTC 날짜
+- **해결:** `getTodayKey()`를 로컬 `getFullYear/getMonth/getDate` 기반으로 변경
+- **예방:** 사용자 기준 "오늘" 판단에는 `toISOString()` 금지, 로컬 날짜 헬퍼 사용

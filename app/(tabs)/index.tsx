@@ -1,12 +1,14 @@
 import { useState, useMemo } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, FlatList } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, FlatList, Alert } from 'react-native';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SCENARIOS, Scenario, ScenarioLevel, LEVEL_LABELS, LEVEL_COLORS } from '../../constants/Scenarios';
-import { useUserStore } from '../../stores/useUserStore';
-import { useSubscriptionStore } from '../../stores/useSubscriptionStore';
+import { useUserStore, currentUsage } from '../../stores/useUserStore';
+import { useEffectiveTier } from '../../hooks/useEffectiveTier';
+import { useRewardedAd } from '../../hooks/useRewardedAd';
+import { getRemainingSeconds, canEarnMinutesByAd } from '../../services/usageService';
+import AdBanner from '../../components/AdBanner';
 import { Colors } from '../../constants/Colors';
-import { Config } from '../../constants/Config';
 import { useThemeColors, type ThemeColors } from '../../hooks/useThemeColors';
 import { useTranslation } from '../../hooks/useTranslation';
 
@@ -20,25 +22,43 @@ function getDailyChallenge(): Scenario {
 export default function HomeScreen() {
   const [activeFilter, setActiveFilter] = useState<ScenarioLevel | 'all'>('all');
   const profile = useUserStore((s) => s.profile);
-  const usageToday = useUserStore((s) => s.usageToday);
-  const { isPro } = useSubscriptionStore();
+  const usageToday = currentUsage(useUserStore((s) => s.usageToday));
+  const tier = useEffectiveTier();
+  const isPro = tier === 'pro';
+  const { isLoaded: adLoaded, showAd } = useRewardedAd();
   const colors = useThemeColors();
   const t = useTranslation();
   const styles = useMemo(() => createStyles(colors), [colors]);
 
-  const freeMinutes = isPro()
-    ? Infinity
-    : usageToday.adsWatched * Config.freeMinutesPerAd - usageToday.minutesUsed;
-  const displayMinutes = isPro() ? '∞' : String(Math.max(0, Math.round(freeMinutes)));
+  const remainingSeconds = getRemainingSeconds(tier, usageToday);
+  const displayMinutes = remainingSeconds === null ? '∞' : String(Math.floor(remainingSeconds / 60));
+  const canWatchAd = canEarnMinutesByAd(tier, usageToday);
   const dailyChallenge = useMemo(() => getDailyChallenge(), []);
 
   const filtered = activeFilter === 'all'
     ? SCENARIOS
     : SCENARIOS.filter((s) => s.level === activeFilter);
 
+  async function handleWatchAd() {
+    if (!adLoaded) {
+      Alert.alert(t.chat.adLoadingTitle, t.chat.adLoadingMsg);
+      return;
+    }
+    const earned = await showAd();
+    if (!earned) Alert.alert(t.errors.adNotReady);
+  }
+
   function handleScenario(scenario: Scenario) {
-    if (scenario.isPremium && !isPro()) {
+    if (scenario.isPremium && !isPro) {
       router.push('/paywall');
+      return;
+    }
+    if (remainingSeconds !== null && remainingSeconds < 30) {
+      type AlertButton = { text: string; style?: 'cancel' | 'default'; onPress?: () => void };
+      const buttons: AlertButton[] = [{ text: t.home.cancel, style: 'cancel' }];
+      if (canWatchAd) buttons.push({ text: t.chat.watchAdBtn(adLoaded), onPress: handleWatchAd });
+      buttons.push({ text: t.chat.goPro, onPress: () => router.push('/paywall') });
+      Alert.alert(t.home.dailyLimit, canWatchAd ? t.home.outOfTimeMsg : t.home.capReachedMsg, buttons);
       return;
     }
     router.push(`/chat/${scenario.id}`);
@@ -56,12 +76,18 @@ export default function HomeScreen() {
         </View>
         <TouchableOpacity
           style={styles.timerBadge}
-          onPress={freeMinutes <= 0 && !isPro() ? () => router.push('/paywall') : undefined}
+          onPress={isPro ? undefined : () => router.push('/paywall')}
         >
           <Text style={styles.timerEmoji}>⏱</Text>
           <Text style={styles.timerText}>{displayMinutes} min</Text>
         </TouchableOpacity>
       </View>
+
+      {canWatchAd && (
+        <TouchableOpacity style={styles.watchAdButton} onPress={handleWatchAd} activeOpacity={0.85}>
+          <Text style={styles.watchAdText}>▶  {t.home.watchAd}</Text>
+        </TouchableOpacity>
+      )}
 
       {/* Daily Challenge */}
       <TouchableOpacity style={styles.challenge} onPress={() => handleScenario(dailyChallenge)} activeOpacity={0.85}>
@@ -99,12 +125,13 @@ export default function HomeScreen() {
         renderItem={({ item }) => (
           <ScenarioCard
             scenario={item}
-            isLocked={item.isPremium && !isPro()}
+            isLocked={item.isPremium && !isPro}
             onPress={() => handleScenario(item)}
             colors={colors}
           />
         )}
       />
+      <AdBanner />
     </SafeAreaView>
   );
 }
@@ -184,6 +211,17 @@ function createStyles(colors: ThemeColors) {
       gap: 5,
     },
     timerEmoji: { fontSize: 14 },
+    watchAdButton: {
+      marginHorizontal: 16,
+      marginBottom: 12,
+      paddingVertical: 12,
+      borderRadius: 16,
+      alignItems: 'center',
+      backgroundColor: colors.isDark ? 'rgba(45,212,191,0.14)' : 'rgba(45,212,191,0.10)',
+      borderWidth: 1,
+      borderColor: 'rgba(45,212,191,0.35)',
+    },
+    watchAdText: { fontSize: 14, fontWeight: '700', color: Colors.teal, letterSpacing: 0.2 },
     timerText: {
       fontSize: 14,
       fontWeight: '700',

@@ -8,14 +8,54 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 
-// Token budget per device per day
-const DEVICE_DAILY_TOKEN_LIMIT = 50000;
+// Requests per device per day (stored in device_usage.token_count, which counts requests).
+// Free/ad-free users are capped by the in-app timer too; this is the abuse backstop.
+const DAILY_REQUEST_LIMIT = { free: 150, pro: 600 };
+
+// Models are configurable so they can be upgraded without a code change (test first:
+// newer models think by default, which needs a larger max_tokens).
+const MODEL_FREE = process.env.MODEL_FREE || 'claude-haiku-4-5-20251001';
+const MODEL_PRO = process.env.MODEL_PRO || 'claude-sonnet-4-6';
+
+const REVENUECAT_SECRET_KEY = process.env.REVENUECAT_SECRET_KEY;
+const PRO_ENTITLEMENT = 'pro';
+const proCache = new Map(); // appUserId -> { isPro, checkedAt }
+const PRO_CACHE_MS = 10 * 60 * 1000;
+
+/**
+ * Verifies Pro with RevenueCat instead of trusting the client's isPremium flag.
+ * Without REVENUECAT_SECRET_KEY configured it falls back to the client flag.
+ */
+async function verifyPro(appUserId, clientClaimsPro) {
+  if (!clientClaimsPro) return false;
+  if (!REVENUECAT_SECRET_KEY) return true;
+  if (!appUserId || typeof appUserId !== 'string') return false;
+
+  const cached = proCache.get(appUserId);
+  if (cached && Date.now() - cached.checkedAt < PRO_CACHE_MS) return cached.isPro;
+
+  try {
+    const res = await fetch(
+      `https://api.revenuecat.com/v1/subscribers/${encodeURIComponent(appUserId)}`,
+      { headers: { Authorization: `Bearer ${REVENUECAT_SECRET_KEY}` } }
+    );
+    if (!res.ok) return false;
+    const body = await res.json();
+    const ent = body?.subscriber?.entitlements?.[PRO_ENTITLEMENT];
+    const isPro = !!ent && (ent.expires_date === null || new Date(ent.expires_date).getTime() > Date.now());
+    proCache.set(appUserId, { isPro, checkedAt: Date.now() });
+    return isPro;
+  } catch (err) {
+    console.error('RevenueCat verify failed:', err?.message);
+    return false;
+  }
+}
 
 function getTodayUTC() {
   return new Date().toISOString().split('T')[0];
 }
 
-async function checkAndIncrementRateLimit(deviceId) {
+async function checkAndIncrementRateLimit(deviceId, limit) {
   const today = getTodayUTC();
 
   // Read current usage
@@ -27,7 +67,7 @@ async function checkAndIncrementRateLimit(deviceId) {
     .single();
 
   const currentCount = data?.token_count ?? 0;
-  if (currentCount >= DEVICE_DAILY_TOKEN_LIMIT) return false;
+  if (currentCount >= limit) return false;
 
   // Upsert incremented count
   await supabase
@@ -44,13 +84,14 @@ module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ message: 'Method not allowed' });
 
-  const { messages, scenarioId, userLevel, isPremium, deviceId } = req.body ?? {};
+  const { messages, scenarioId, userLevel, isPremium, deviceId, appUserId } = req.body ?? {};
 
-  if (!messages || !scenarioId || !deviceId) {
+  if (!Array.isArray(messages) || !scenarioId || !deviceId) {
     return res.status(400).json({ message: 'Missing required fields' });
   }
 
-  const allowed = await checkAndIncrementRateLimit(deviceId);
+  const isPro = await verifyPro(appUserId, isPremium === true);
+  const allowed = await checkAndIncrementRateLimit(deviceId, isPro ? DAILY_REQUEST_LIMIT.pro : DAILY_REQUEST_LIMIT.free);
   if (!allowed) {
     return res.status(429).json({ message: 'Daily limit reached. Come back tomorrow!' });
   }
@@ -59,7 +100,7 @@ module.exports = async function handler(req, res) {
     const systemContent = buildSystemPrompt(scenarioId, userLevel ?? 'beginner');
 
     // Free → Haiku (cheap), Pro → Sonnet (better corrections)
-    const model = isPremium ? 'claude-sonnet-4-6' : 'claude-haiku-4-5-20251001';
+    const model = isPro ? MODEL_PRO : MODEL_FREE;
 
     const response = await client.messages.create({
       model,

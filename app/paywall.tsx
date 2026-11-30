@@ -7,7 +7,7 @@ import { useSubscription } from '../hooks/useSubscription';
 import { Colors } from '../constants/Colors';
 import { useThemeColors, type ThemeColors } from '../hooks/useThemeColors';
 import { useTranslation } from '../hooks/useTranslation';
-import { Config } from '../constants/Config';
+import { useOfferingPrices } from '../hooks/useOfferingPrices';
 
 export default function PaywallScreen() {
   const { isLoading } = useSubscriptionStore();
@@ -16,6 +16,8 @@ export default function PaywallScreen() {
   const t = useTranslation();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const [selectedPlan, setSelectedPlan] = useState<'monthly' | 'yearly'>('yearly');
+  const prices = useOfferingPrices();
+  const trialDays = selectedPlan === 'yearly' ? prices.yearlyTrialDays : prices.monthlyTrialDays;
 
   async function handlePro() {
     const success = await subscribePro(selectedPlan === 'yearly');
@@ -68,7 +70,7 @@ export default function PaywallScreen() {
           >
             <Text style={[styles.planLabel, selectedPlan === 'monthly' && styles.planLabelActive]}>Monthly</Text>
             <Text style={[styles.planPrice, selectedPlan === 'monthly' && styles.planPriceActive]}>
-              {Config.proMonthlyPrice}
+              {prices.monthly}
             </Text>
             <Text style={[styles.planPer, selectedPlan === 'monthly' && styles.planPerActive]}>/month</Text>
           </TouchableOpacity>
@@ -84,7 +86,7 @@ export default function PaywallScreen() {
             </View>
             <Text style={[styles.planLabel, selectedPlan === 'yearly' && styles.planLabelActive]}>Yearly</Text>
             <Text style={[styles.planPrice, selectedPlan === 'yearly' && styles.planPriceActive]}>
-              {Config.proYearlyPrice}
+              {prices.yearly}
             </Text>
             <Text style={[styles.planPer, selectedPlan === 'yearly' && styles.planPerActive]}>/year</Text>
           </TouchableOpacity>
@@ -103,7 +105,8 @@ export default function PaywallScreen() {
             <>
               <Text style={styles.ctaText}>{t.subscription.cta}</Text>
               <Text style={styles.ctaSubtext}>
-                {selectedPlan === 'monthly' ? t.subscription.monthly : t.subscription.yearly}
+                {trialDays > 0 ? `${t.subscription.freeTrial(trialDays)} ` : ''}
+                {selectedPlan === 'monthly' ? `${prices.monthly} / month` : `${prices.yearly} / year`}
               </Text>
             </>
           )}
@@ -135,7 +138,7 @@ export default function PaywallScreen() {
               <Text style={styles.adFreeTitle}>{t.subscription.adFreeTitle}</Text>
               <Text style={styles.adFreeDesc}>일회성 구매 · 영구 적용</Text>
             </View>
-            <Text style={styles.adFreePrice}>{Config.adFreePrice}</Text>
+            <Text style={styles.adFreePrice}>{prices.adFree}</Text>
           </View>
           <View style={styles.adFreeFeatures}>
             {t.subscription.adFreeFeatures.map((f) => (

@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, router } from 'expo-router';
 import { useUserStore } from '../../stores/useUserStore';
 import { useConversationStore } from '../../stores/useConversationStore';
 import { useSubscriptionStore } from '../../stores/useSubscriptionStore';
-import { useVocabStore } from '../../stores/useVocabStore';
+import { useVocabStore, isDue } from '../../stores/useVocabStore';
 import { useThemeColors, type ThemeColors } from '../../hooks/useThemeColors';
 import { useTranslation } from '../../hooks/useTranslation';
 import { Colors } from '../../constants/Colors';
@@ -35,6 +35,7 @@ export default function ProgressScreen() {
   const sessionHistory = useConversationStore((s) => s.sessionHistory);
   const isPro = useSubscriptionStore((s) => s.isPro());
   const { entries: vocabEntries, removeWord } = useVocabStore();
+  const dueCount = vocabEntries.filter((e) => isDue(e)).length;
   const colors = useThemeColors();
   const t = useTranslation();
   const router = useRouter();
@@ -66,6 +67,12 @@ export default function ProgressScreen() {
 
       {activeTab === 'vocab' ? (
         <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+          {dueCount > 0 && (
+            <TouchableOpacity style={styles.reviewBanner} onPress={() => router.push('/review')} activeOpacity={0.85}>
+              <Text style={styles.reviewBannerText}>🔁  {t.review.dueCount(dueCount)}</Text>
+              <Text style={styles.reviewBannerCta}>{t.review.start} ›</Text>
+            </TouchableOpacity>
+          )}
           {vocabEntries.length === 0 ? (
             <View style={styles.emptyState}>
               <Text style={styles.emptyEmoji}>📖</Text>
@@ -321,6 +328,18 @@ function createStyles(colors: ThemeColors) {
     emptyTitle: { fontSize: 17, fontWeight: '700', color: colors.text, marginBottom: 8 },
     emptyText: { fontSize: 14, color: colors.textSecondary, textAlign: 'center', lineHeight: 22 },
 
+    reviewBanner: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      backgroundColor: Colors.primary,
+      borderRadius: 18,
+      paddingHorizontal: 18,
+      paddingVertical: 16,
+      marginBottom: 12,
+    },
+    reviewBannerText: { fontSize: 15, fontWeight: '700', color: '#FFFFFF' },
+    reviewBannerCta: { fontSize: 13, fontWeight: '700', color: '#FFFFFF', opacity: 0.9 },
     vocabCard: {
       flexDirection: 'row',
       alignItems: 'center',

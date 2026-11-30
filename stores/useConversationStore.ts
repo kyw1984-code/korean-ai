@@ -5,10 +5,13 @@ import { Scenario } from '../constants/Scenarios';
 interface ConversationState {
   currentSession: ConversationSession | null;
   isLoading: boolean;
-  timeRemainingSeconds: number;
+  /** null = unlimited (Pro) */
+  timeRemainingSeconds: number | null;
+  /** Seconds actually spent in the current session (counted by the on-screen timer). */
+  secondsElapsed: number;
   sessionHistory: ConversationSession[];
 
-  startSession: (scenario: Scenario) => void;
+  startSession: (scenario: Scenario, allowanceSeconds: number | null) => void;
   addMessage: (role: Message['role'], content: string, feedback?: FeedbackData) => void;
   endSession: () => void;
   setLoading: (loading: boolean) => void;
@@ -25,9 +28,10 @@ export const useConversationStore = create<ConversationState>((set, get) => ({
   currentSession: null,
   isLoading: false,
   timeRemainingSeconds: 0,
+  secondsElapsed: 0,
   sessionHistory: [],
 
-  startSession: (scenario) => {
+  startSession: (scenario, allowanceSeconds) => {
     set({
       currentSession: {
         id: generateId(),
@@ -37,7 +41,8 @@ export const useConversationStore = create<ConversationState>((set, get) => ({
         endedAt: null,
         turnsUsed: 0,
       },
-      timeRemainingSeconds: 5 * 60,
+      timeRemainingSeconds: allowanceSeconds,
+      secondsElapsed: 0,
       isLoading: false,
     });
   },
@@ -80,12 +85,17 @@ export const useConversationStore = create<ConversationState>((set, get) => ({
   setLoading: (loading) => set({ isLoading: loading }),
 
   addTime: (seconds) => set((s) => ({
-    timeRemainingSeconds: s.timeRemainingSeconds + seconds,
+    timeRemainingSeconds: s.timeRemainingSeconds === null ? null : s.timeRemainingSeconds + seconds,
   })),
 
-  tickTimer: () => set((s) => ({
-    timeRemainingSeconds: Math.max(0, s.timeRemainingSeconds - 1),
-  })),
+  tickTimer: () => set((s) => {
+    if (s.timeRemainingSeconds === null) return { secondsElapsed: s.secondsElapsed + 1 };
+    if (s.timeRemainingSeconds <= 0) return {};
+    return {
+      timeRemainingSeconds: s.timeRemainingSeconds - 1,
+      secondsElapsed: s.secondsElapsed + 1,
+    };
+  }),
 
-  clearSession: () => set({ currentSession: null, timeRemainingSeconds: 0 }),
+  clearSession: () => set({ currentSession: null, timeRemainingSeconds: 0, secondsElapsed: 0 }),
 }));

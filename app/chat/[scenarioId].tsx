@@ -9,6 +9,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  Linking,
 } from 'react-native';
 import * as Speech from 'expo-speech';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -16,9 +17,11 @@ import * as StoreReview from 'expo-store-review';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SCENARIOS } from '../../constants/Scenarios';
 import { useConversationStore } from '../../stores/useConversationStore';
-import { useUserStore } from '../../stores/useUserStore';
-import { useSubscriptionStore } from '../../stores/useSubscriptionStore';
+import { useUserStore, currentUsage } from '../../stores/useUserStore';
+import { useEffectiveTier } from '../../hooks/useEffectiveTier';
 import { useRewardedAd } from '../../hooks/useRewardedAd';
+import { useVoiceInput } from '../../hooks/useVoiceInput';
+import { getRemainingSeconds, canEarnMinutesByAd } from '../../services/usageService';
 import { sendMessage } from '../../services/conversationService';
 import { Colors } from '../../constants/Colors';
 import { Config } from '../../constants/Config';
@@ -46,6 +49,7 @@ export default function ChatScreen() {
     endSession,
     setLoading,
     tickTimer,
+    addTime,
   } = useConversationStore();
 
   const profile = useUserStore((s) => s.profile);
@@ -53,31 +57,55 @@ export default function ChatScreen() {
   const incrementSessions = useUserStore((s) => s.incrementSessions);
   const recordPracticeDay = useUserStore((s) => s.recordPracticeDay);
   const sessionHistory = useConversationStore((s) => s.sessionHistory);
-  const { isPro } = useSubscriptionStore();
-  const { isLoaded: adLoaded, isLoading: adLoading, showAd } = useRewardedAd();
+  const tier = useEffectiveTier();
+  const isPro = tier === 'pro';
+  const { isLoaded: adLoaded, isLoading: adLoading, showAd } = useRewardedAd(
+    () => addTime(Config.freeMinutesPerAd * 60),
+  );
+  const voice = useVoiceInput((text) => setInputText(text));
   const { saveWord, hasWord } = useVocabStore();
+  const hasSession = currentSession !== null;
+  const finalizedRef = useRef(false);
 
   useEffect(() => {
     if (!scenario) { router.back(); return; }
-    startSession(scenario);
+    const usage = currentUsage(useUserStore.getState().usageToday);
+    const allowance = getRemainingSeconds(tier, usage);
+    if (allowance !== null && allowance < 30) { router.back(); return; }
+    finalizedRef.current = false;
+    startSession(scenario, allowance);
     sendInitialMessage(scenario.id, profile?.level ?? 'beginner');
+    // Record usage even when the user leaves via swipe-back / hardware back.
+    return () => { finalizeSession(); };
   }, []);
 
   useEffect(() => {
-    if (!currentSession) return;
+    if (!hasSession) return;
     const interval = setInterval(() => tickTimer(), 1000);
     return () => clearInterval(interval);
-  }, [currentSession, tickTimer]);
+  }, [hasSession, tickTimer]);
 
   useEffect(() => {
     if (timeRemainingSeconds === 0 && currentSession) handleTimeUp();
   }, [timeRemainingSeconds]);
 
+  function finalizeSession() {
+    if (finalizedRef.current) return;
+    const state = useConversationStore.getState();
+    if (!state.currentSession) return;
+    finalizedRef.current = true;
+    voice.stop();
+    addMinutesUsed(state.secondsElapsed / 60);
+    incrementSessions();
+    recordPracticeDay();
+    endSession();
+  }
+
   async function sendInitialMessage(sid: string, level: string) {
     if (!profile) return;
     setLoading(true);
     try {
-      const res = await sendMessage({ messages: [], scenarioId: sid, userLevel: level, isPremium: isPro(), deviceId: profile.deviceId });
+      const res = await sendMessage({ messages: [], scenarioId: sid, userLevel: level, isPremium: isPro, deviceId: profile.deviceId });
       addMessage('assistant', res.content);
     } catch {
       addMessage('assistant', "안녕하세요! 준비됐나요? Let's practice Korean! 😊\n\n💡 피드백:\n- 문법: N/A\n- 자연스러움: N/A");
@@ -89,6 +117,7 @@ export default function ChatScreen() {
   async function handleSend() {
     const text = inputText.trim();
     if (!text || isLoading || !profile || !currentSession) return;
+    if (timeRemainingSeconds === 0) { handleTimeUp(); return; }
 
     if (currentSession.turnsUsed >= Config.maxSessionTurns) {
       Alert.alert(t.chat.sessionComplete, t.chat.sessionCompleteMsg, [
@@ -104,7 +133,7 @@ export default function ChatScreen() {
     try {
       const messages = currentSession.messages.map((m) => ({ role: m.role as 'user' | 'assistant', content: m.content }));
       messages.push({ role: 'user', content: text });
-      const res = await sendMessage({ messages, scenarioId: currentSession.scenario.id, userLevel: profile.level, isPremium: isPro(), deviceId: profile.deviceId });
+      const res = await sendMessage({ messages, scenarioId: currentSession.scenario.id, userLevel: profile.level, isPremium: isPro, deviceId: profile.deviceId });
       addMessage('assistant', res.content);
     } catch {
       addMessage('assistant', t.errors.apiError);
@@ -115,30 +144,42 @@ export default function ChatScreen() {
   }
 
   function handleTimeUp() {
+    voice.stop();
     type AlertButton = { text: string; style?: 'destructive' | 'cancel' | 'default'; onPress?: () => void };
+    const usage = currentUsage(useUserStore.getState().usageToday);
+    const canWatch = canEarnMinutesByAd(tier, usage);
     const buttons: AlertButton[] = [
       { text: t.chat.endSession, style: 'destructive', onPress: handleEndSession },
-      { text: t.chat.watchAdBtn(adLoaded), onPress: handleWatchAd },
     ];
-    if (!isPro()) buttons.push({ text: t.chat.goPro, onPress: () => router.push('/paywall') });
-    Alert.alert(t.chat.timeUp, t.chat.timeUpMsg, buttons);
+    if (canWatch) buttons.push({ text: t.chat.watchAdBtn(adLoaded), onPress: handleWatchAd });
+    if (!isPro) buttons.push({ text: t.chat.goPro, onPress: () => router.push('/paywall') });
+    Alert.alert(t.chat.timeUp, canWatch ? t.chat.timeUpMsg : t.chat.limitReachedMsg, buttons);
   }
 
   async function handleWatchAd() {
     if (!adLoaded) {
-      Alert.alert(adLoading ? t.chat.adLoadingTitle : t.rewarded.noAd, adLoading ? t.chat.adLoadingMsg : '');
+      Alert.alert(adLoading ? t.chat.adLoadingTitle : t.rewarded.noAd, adLoading ? t.chat.adLoadingMsg : '', [
+        { text: 'OK', onPress: handleTimeUp },
+      ]);
       return;
     }
-    const shown = await showAd();
-    if (!shown) Alert.alert(t.errors.adNotReady);
+    const earned = await showAd();
+    if (!earned) Alert.alert(t.errors.adNotReady, '', [{ text: 'OK', onPress: handleTimeUp }]);
+  }
+
+  async function handleMic() {
+    if (voice.isListening) { voice.stop(); return; }
+    const result = await voice.start();
+    if (result === 'denied') {
+      Alert.alert(t.chat.micPermissionDenied, '', [
+        { text: t.home.cancel, style: 'cancel' },
+        { text: 'Settings', onPress: () => Linking.openSettings() },
+      ]);
+    }
   }
 
   async function handleEndSession() {
-    const minutesUsed = Math.ceil((Date.now() - (currentSession?.startedAt ?? Date.now())) / 60000);
-    addMinutesUsed(minutesUsed);
-    incrementSessions();
-    recordPracticeDay();
-    endSession();
+    finalizeSession();
 
     const completedCount = sessionHistory.length + 1;
     if ([3, 10, 30].includes(completedCount) && await StoreReview.hasAction()) {
@@ -149,10 +190,10 @@ export default function ChatScreen() {
 
   if (!scenario) return null;
 
-  const minutes = Math.floor(timeRemainingSeconds / 60);
-  const seconds = timeRemainingSeconds % 60;
-  const timeDisplay = `${minutes}:${String(seconds).padStart(2, '0')}`;
-  const isTimeWarning = timeRemainingSeconds < 60 && timeRemainingSeconds > 0;
+  const timeDisplay = timeRemainingSeconds === null
+    ? '∞'
+    : `${Math.floor(timeRemainingSeconds / 60)}:${String(timeRemainingSeconds % 60).padStart(2, '0')}`;
+  const isTimeWarning = timeRemainingSeconds !== null && timeRemainingSeconds < 60 && timeRemainingSeconds > 0;
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
@@ -197,7 +238,22 @@ export default function ChatScreen() {
       />
 
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={0}>
+        {voice.isListening && (
+          <Text style={styles.listeningText} numberOfLines={2}>
+            🎙 {voice.transcript || t.chat.listening}
+          </Text>
+        )}
         <View style={styles.inputRow}>
+          {voice.isAvailable && (
+            <TouchableOpacity
+              style={[styles.micButton, voice.isListening && styles.micButtonActive]}
+              onPress={handleMic}
+              disabled={isLoading}
+              accessibilityLabel="Speak your answer"
+            >
+              <Text style={styles.micText}>{voice.isListening ? '■' : '🎙'}</Text>
+            </TouchableOpacity>
+          )}
           <TextInput
             style={styles.input}
             value={inputText}
@@ -429,6 +485,24 @@ function createStyles(colors: ThemeColors) {
       borderWidth: 1,
       borderColor: colors.border,
       letterSpacing: -0.1,
+    },
+    micButton: {
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: colors.surface,
+      borderWidth: 1,
+      borderColor: colors.border,
+    },
+    micButtonActive: { backgroundColor: 'rgba(232,50,90,0.12)', borderColor: Colors.primary },
+    micText: { fontSize: 18, color: Colors.primary },
+    listeningText: {
+      paddingHorizontal: 20,
+      paddingTop: 8,
+      fontSize: 13,
+      color: colors.textSecondary,
     },
     sendButton: {
       width: 44,

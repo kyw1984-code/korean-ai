@@ -23,6 +23,9 @@ export interface Translations {
     dailyLimit: string;
     filterAll: string;
     minRemaining: (min: number) => string;
+    cancel: string;
+    outOfTimeMsg: string;
+    capReachedMsg: string;
   };
   chat: {
     placeholder: string;
@@ -37,11 +40,15 @@ export interface Translations {
     feedbackLabel: string;
     adLoadingTitle: string;
     adLoadingMsg: string;
+    limitReachedMsg: string;
+    listening: string;
+    micPermissionDenied: string;
   };
   rewarded: {
     noAd: string;
   };
   subscription: {
+    freeTrial: (days: number) => string;
     proTitle: string;
     proSubtitle: string;
     monthly: string;
@@ -98,6 +105,18 @@ export interface Translations {
     enableReminder: string;
     disableReminder: string;
     reminderSection: string;
+  };
+  review: {
+    title: string;
+    dueCount: (n: number) => string;
+    start: string;
+    remembered: string;
+    forgot: string;
+    listen: string;
+    prompt: string;
+    doneTitle: string;
+    doneMsg: string;
+    close: string;
   };
   errors: {
     networkError: string;

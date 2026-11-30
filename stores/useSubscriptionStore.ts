@@ -8,7 +8,6 @@ interface SubscriptionStoreState extends SubscriptionState {
   setLoading: (loading: boolean) => void;
   isPro: () => boolean;
   isAdFree: () => boolean;
-  getMaxDailyMinutes: () => number;
 }
 
 export const useSubscriptionStore = create<SubscriptionStoreState>()(
@@ -31,13 +30,6 @@ export const useSubscriptionStore = create<SubscriptionStoreState>()(
       isAdFree: () => {
         const { tier } = get();
         return tier === 'ad_free' || get().isPro();
-      },
-
-      getMaxDailyMinutes: () => {
-        const state = get();
-        if (state.isPro()) return Infinity;
-        if (state.isAdFree()) return 20;
-        return 30; // free: up to 30 min via ads
       },
     }),
     {

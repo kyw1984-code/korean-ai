@@ -53,6 +53,8 @@ export interface ApiConversationRequest {
   userLevel: string;
   isPremium: boolean;
   deviceId: string;
+  /** RevenueCat app user ID — the server verifies Pro with it instead of trusting isPremium. */
+  appUserId?: string | null;
 }
 
 export interface ApiConversationResponse {

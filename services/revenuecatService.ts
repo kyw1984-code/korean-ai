@@ -13,7 +13,11 @@ export const PACKAGE_PRO_MONTHLY = '$rc_monthly';
 export const PACKAGE_PRO_YEARLY = '$rc_annual';
 export const PACKAGE_AD_FREE = '$rc_lifetime';
 
+let configured = false;
+
+/** Idempotent — safe to call from multiple screens. */
 export async function initRevenueCat(): Promise<void> {
+  if (configured) return;
   try {
     if (__DEV__) {
       Purchases.setLogLevel(LOG_LEVEL.DEBUG);
@@ -25,7 +29,8 @@ export async function initRevenueCat(): Promise<void> {
 
     if (!apiKey) return;
 
-    await Purchases.configure({ apiKey });
+    Purchases.configure({ apiKey });
+    configured = true;
   } catch {
     // Expo Go에서 native store 미지원 — 무시하고 진행
   }
@@ -79,4 +84,14 @@ export function checkIsAdFree(customerInfo: CustomerInfo): boolean {
     customerInfo.entitlements.active[ENTITLEMENT_AD_FREE] !== undefined ||
     checkIsPro(customerInfo)
   );
+}
+
+/** RevenueCat app user ID — sent to the API so the server can verify Pro itself. */
+export async function getAppUserId(): Promise<string | null> {
+  if (!configured) return null;
+  try {
+    return await Purchases.getAppUserID();
+  } catch {
+    return null;
+  }
 }

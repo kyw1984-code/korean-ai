@@ -3,8 +3,12 @@ import { persist, createJSONStorage } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { UserProfile, UsageRecord } from '../types';
 
-function getTodayKey(): string {
-  return new Date().toISOString().split('T')[0];
+/** Local-date key (YYYY-MM-DD). toISOString() is UTC and would reset limits mid-day in Asia/US. */
+export function getTodayKey(date: Date = new Date()): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
 }
 
 function generateDeviceId(): string {
@@ -22,7 +26,6 @@ interface UserState {
   addAdWatched: () => void;
   incrementSessions: () => void;
   recordPracticeDay: () => void;
-  getRemainingFreeMinutes: (maxMinutes: number) => number;
   completeOnboarding: () => void;
 }
 
@@ -32,6 +35,11 @@ const defaultUsage = (): UsageRecord => ({
   adsWatched: 0,
   sessionsCompleted: 0,
 });
+
+/** Today's usage, rolling over to a fresh record when the day has changed. */
+export function currentUsage(usage: UsageRecord): UsageRecord {
+  return usage.date === getTodayKey() ? usage : defaultUsage();
+}
 
 export const useUserStore = create<UserState>()(
   persist(
@@ -68,27 +76,20 @@ export const useUserStore = create<UserState>()(
         profile: s.profile ? { ...s.profile, level } : s.profile,
       })),
 
-      addMinutesUsed: (minutes) => set((s) => ({
-        usageToday: {
-          ...s.usageToday,
-          date: getTodayKey(),
-          minutesUsed: s.usageToday.minutesUsed + minutes,
-        },
-      })),
+      addMinutesUsed: (minutes) => set((s) => {
+        const u = currentUsage(s.usageToday);
+        return { usageToday: { ...u, minutesUsed: u.minutesUsed + minutes } };
+      }),
 
-      addAdWatched: () => set((s) => ({
-        usageToday: {
-          ...s.usageToday,
-          adsWatched: s.usageToday.adsWatched + 1,
-        },
-      })),
+      addAdWatched: () => set((s) => {
+        const u = currentUsage(s.usageToday);
+        return { usageToday: { ...u, adsWatched: u.adsWatched + 1 } };
+      }),
 
-      incrementSessions: () => set((s) => ({
-        usageToday: {
-          ...s.usageToday,
-          sessionsCompleted: s.usageToday.sessionsCompleted + 1,
-        },
-      })),
+      incrementSessions: () => set((s) => {
+        const u = currentUsage(s.usageToday);
+        return { usageToday: { ...u, sessionsCompleted: u.sessionsCompleted + 1 } };
+      }),
 
       recordPracticeDay: () => {
         const { profile } = get();
@@ -98,7 +99,7 @@ export const useUserStore = create<UserState>()(
 
         const yesterday = new Date();
         yesterday.setDate(yesterday.getDate() - 1);
-        const yesterdayKey = yesterday.toISOString().split('T')[0];
+        const yesterdayKey = getTodayKey(yesterday);
         const isConsecutive = profile.lastPracticeDate === yesterdayKey;
 
         set({
@@ -108,15 +109,6 @@ export const useUserStore = create<UserState>()(
             lastPracticeDate: today,
           },
         });
-      },
-
-      getRemainingFreeMinutes: (maxMinutes) => {
-        const { usageToday } = get();
-        const today = getTodayKey();
-        if (usageToday.date !== today) return maxMinutes;
-        const earned = usageToday.adsWatched * 5;
-        const remaining = earned - usageToday.minutesUsed;
-        return Math.max(0, Math.min(remaining, maxMinutes - usageToday.minutesUsed));
       },
 
       completeOnboarding: () => set({ isOnboarded: true }),

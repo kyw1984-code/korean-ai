@@ -1,5 +1,6 @@
 import { Config } from '../constants/Config';
 import { ApiConversationRequest, ApiConversationResponse } from '../types';
+import { getAppUserId } from './revenuecatService';
 
 const MAX_RETRIES = 2;
 const RETRY_DELAY_MS = 1000;
@@ -12,13 +13,14 @@ export async function sendMessage(
   request: ApiConversationRequest
 ): Promise<ApiConversationResponse> {
   let lastError: Error = new Error('Unknown error');
+  const appUserId = request.appUserId ?? (await getAppUserId());
 
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     try {
       const response = await fetch(`${Config.apiBaseUrl}/api/conversation`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(request),
+        body: JSON.stringify({ ...request, appUserId }),
       });
 
       if (response.status === 429) {
