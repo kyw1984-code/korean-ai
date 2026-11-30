@@ -158,6 +158,16 @@ export interface Translations {
     goalReached: string;
     practiceAgain: string;
   };
+  briefing: {
+    aiRole: string;
+    situation: string;
+    missions: string;
+    keyPhrases: string;
+    tip: string;
+    start: string;
+    showMissions: string;
+    tapToListen: string;
+  };
   errors: {
     networkError: string;
     apiError: string;

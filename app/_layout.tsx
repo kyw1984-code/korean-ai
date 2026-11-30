@@ -40,6 +40,7 @@ export default function RootLayout() {
         <Stack.Screen name="paywall" options={{ presentation: 'modal' }} />
         <Stack.Screen name="review" options={{ presentation: 'modal' }} />
         <Stack.Screen name="free-talk" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="scenario/[id]" options={{ presentation: 'modal' }} />
         <Stack.Screen name="report/[sessionId]" options={{ animation: 'fade_from_bottom', gestureEnabled: false }} />
       </Stack>
     </View>

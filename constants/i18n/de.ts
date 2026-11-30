@@ -175,6 +175,16 @@ export const de: Translations = {
     goalReached: "Tagesziel erreicht! 🎉",
     practiceAgain: "Nochmal üben",
   },
+  briefing: {
+    aiRole: "Deine KI spielt",
+    situation: "Situation",
+    missions: "Deine Missionen",
+    keyPhrases: "Wichtige Ausdrücke",
+    tip: "Kultur-Tipp",
+    start: "Gespräch starten",
+    showMissions: "Missionen",
+    tapToListen: "Tippe auf einen Ausdruck, um ihn zu hören",
+  },
   errors: {
     networkError: 'Verbindungsfehler. Bitte Internetverbindung prüfen.',
     apiError: 'KI ist beschäftigt. Bitte erneut versuchen.',

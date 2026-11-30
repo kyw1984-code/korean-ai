@@ -175,6 +175,16 @@ export const en: Translations = {
     goalReached: "Daily goal reached! 🎉",
     practiceAgain: "Practice again",
   },
+  briefing: {
+    aiRole: "Your AI partner plays",
+    situation: "Situation",
+    missions: "Your missions",
+    keyPhrases: "Key phrases",
+    tip: "Culture tip",
+    start: "Start conversation",
+    showMissions: "Missions",
+    tapToListen: "Tap a phrase to hear it",
+  },
   errors: {
     networkError: 'Connection error. Please check your internet.',
     apiError: 'AI is busy. Please try again.',

@@ -88,7 +88,7 @@ export default function HomeScreen() {
       return;
     }
     if (!ensureTimeLeft()) return;
-    router.push({ pathname: '/chat/[scenarioId]', params: { scenarioId: scenario.id } });
+    router.push({ pathname: '/scenario/[id]', params: { id: scenario.id } });
   }
 
   function handleFreeTalk() {

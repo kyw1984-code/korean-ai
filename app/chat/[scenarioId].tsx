@@ -19,6 +19,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Gradients } from '../../constants/Theme';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { SCENARIOS, FREE_TALK_SCENARIO } from '../../constants/Scenarios';
+import { getScenarioContent } from '../../constants/scenarioContent';
 import { useConversationStore } from '../../stores/useConversationStore';
 import { useUserStore, currentUsage } from '../../stores/useUserStore';
 import { useEffectiveTier } from '../../hooks/useEffectiveTier';
@@ -70,6 +71,10 @@ export default function ChatScreen() {
   const voice = useVoiceInput((text) => setInputText(text));
   const { saveWord, hasWord } = useVocabStore();
   const hasSession = currentSession !== null;
+  const briefing = scenarioId ? getScenarioContent(scenarioId) : null;
+  const missions = briefing?.missions ?? null;
+  const roleLabel = briefing?.roleEn ?? null;
+  const [missionsOpen, setMissionsOpen] = useState(true);
   const finalizedRef = useRef(false);
 
   useEffect(() => {
@@ -232,6 +237,17 @@ export default function ChatScreen() {
         data={currentSession?.messages ?? []}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.messageList}
+        ListHeaderComponent={missions ? (
+          <TouchableOpacity style={styles.missionCard} onPress={() => setMissionsOpen((v) => !v)} activeOpacity={0.8}>
+            <View style={styles.missionHeader}>
+              <Text style={styles.missionTitle}>🎯  {t.briefing.showMissions}{roleLabel ? `  ·  ${roleLabel}` : ''}</Text>
+              <Text style={styles.missionToggle}>{missionsOpen ? '▲' : '▼'}</Text>
+            </View>
+            {missionsOpen && missions.map((m, i) => (
+              <Text key={m} style={styles.missionItem}>{i + 1}.  {m}</Text>
+            ))}
+          </TouchableOpacity>
+        ) : null}
         onContentSizeChange={() => flatListRef.current?.scrollToEnd({ animated: true })}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
@@ -406,6 +422,18 @@ function createStyles(colors: ThemeColors) {
     timerText: { fontSize: 14, fontWeight: '700', color: colors.text, letterSpacing: 0.5 },
     timerTextWarning: { color: Colors.primary },
 
+    missionCard: {
+      backgroundColor: colors.surface,
+      borderRadius: 16,
+      padding: 14,
+      borderWidth: 1,
+      borderColor: colors.border,
+      marginBottom: 4,
+    },
+    missionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+    missionTitle: { fontSize: 13, fontWeight: '700', color: colors.text, flex: 1 },
+    missionToggle: { fontSize: 10, color: colors.textTertiary },
+    missionItem: { fontSize: 13, color: colors.textSecondary, marginTop: 8, lineHeight: 19 },
     messageList: { paddingHorizontal: 16, paddingVertical: 20, gap: 14 },
 
     bubbleWrapper: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },

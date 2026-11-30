@@ -175,6 +175,16 @@ export const it: Translations = {
     goalReached: "Obiettivo giornaliero raggiunto! 🎉",
     practiceAgain: "Esercitati ancora",
   },
+  briefing: {
+    aiRole: "Il tuo partner IA interpreta",
+    situation: "Situazione",
+    missions: "Le tue missioni",
+    keyPhrases: "Frasi chiave",
+    tip: "Consiglio culturale",
+    start: "Inizia la conversazione",
+    showMissions: "Missioni",
+    tapToListen: "Tocca una frase per ascoltarla",
+  },
   errors: {
     networkError: 'Errore di connessione. Controlla la tua connessione internet.',
     apiError: "L'IA è occupata. Riprova.",
