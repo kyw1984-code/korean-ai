@@ -1,1 +1,9 @@
-Prima versione. 45 scenari della vita reale, modalità scura e interfaccia in 5 lingue.
+Novità della versione 1.1.0
+• Briefing dello scenario: prima di ogni conversazione scopri il ruolo del tuo partner IA, 3 missioni, 5 frasi chiave con audio e un consiglio culturale
+• Resoconto della conversazione: punteggio di naturalezza, frasi corrette e nuove espressioni, da salvare tutte nel vocabolario con un tocco
+• Anello dell’obiettivo giornaliero, serie di giorni e calendario settimanale per restare costante
+• Conversazione libera (Pro): parla con il tuo tutor IA di qualsiasi argomento
+• Rispondi a voce con l’input vocale
+• Ripasso intelligente del vocabolario al momento giusto
+• Un design nuovo e premium con animazioni fluide
+• Correzioni di bug e miglioramenti delle prestazioni

@@ -1,1 +1,9 @@
-Première version. 45 scénarios de la vie quotidienne, mode sombre et interface en 5 langues.
+Nouveautés de la version 1.1.0
+• Briefing de scénario : avant chaque conversation, découvrez le rôle de votre partenaire IA, 3 missions, 5 expressions clés avec audio et un conseil culturel
+• Bilan de conversation : score de naturel, phrases corrigées et nouvelles expressions — enregistrez-les toutes dans votre vocabulaire en un geste
+• Anneau d’objectif quotidien, série de jours et calendrier hebdomadaire pour rester motivé
+• Conversation libre (Pro) : discutez de n’importe quel sujet avec votre tuteur IA
+• Répondez à voix haute grâce à la saisie vocale
+• Révision intelligente du vocabulaire au bon moment
+• Un nouveau design haut de gamme avec des animations fluides
+• Corrections de bugs et améliorations des performances

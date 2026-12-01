@@ -1,1 +1,9 @@
-Initial release. 45 real-life scenarios, dark mode, and 5-language interface.
+What's new in 1.1.0
+• Scenario briefings: meet your AI partner's role, 3 missions, 5 key phrases with audio and a culture tip before every conversation
+• Conversation report: your naturalness score, corrected sentences and new expressions — save them all to your vocabulary in one tap
+• Daily goal ring, streak and weekly calendar to keep you practising
+• Free Talk (Pro): chat with your AI tutor about any topic you like
+• Speak your answers with voice input
+• Smart vocabulary review at the right intervals
+• A fresh, premium design with smooth animations
+• Bug fixes and performance improvements

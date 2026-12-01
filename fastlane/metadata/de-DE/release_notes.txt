@@ -1,1 +1,9 @@
-Erste Veröffentlichung. 45 Alltagsszenarien, Dunkelmodus und 5-Sprachen-Interface.
+Neu in Version 1.1.0
+• Szenario-Briefing: Vor jedem Gespräch siehst du die Rolle deines KI-Partners, 3 Missionen, 5 Schlüsselausdrücke mit Audio und einen Kultur-Tipp
+• Gesprächsbericht: Natürlichkeits-Score, korrigierte Sätze und neue Ausdrücke – mit einem Tipp alles ins Vokabelheft speichern
+• Tagesziel-Ring, Lernserie und Wochenkalender für tägliche Motivation
+• Freies Gespräch (Pro): Sprich mit deinem KI-Tutor über jedes beliebige Thema
+• Antworte per Spracheingabe
+• Intelligente Vokabelwiederholung im richtigen Rhythmus
+• Neues, hochwertiges Design mit flüssigen Animationen
+• Fehlerbehebungen und Leistungsverbesserungen
