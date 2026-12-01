@@ -16,10 +16,13 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.shoktree.koreantalk",
-      "buildNumber": "5",
+      "buildNumber": "6",
       "infoPlist": {
         "NSUserNotificationsUsageDescription": "We send daily reminders to help you maintain your Korean practice streak.",
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSPhotoLibraryUsageDescription": "KoreanTalk does not access your photo library. This permission is only declared by a bundled library and is never requested.",
+        "NSPhotoLibraryAddUsageDescription": "KoreanTalk does not save photos to your library. This permission is only declared by a bundled library and is never requested.",
+        "NSCameraUsageDescription": "KoreanTalk does not use the camera. This permission is only declared by a bundled library and is never requested."
       }
     },
     "android": {
